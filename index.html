@@ -4,28 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Rohitangshu Bose — Software Engineer | Backend &amp; Distributed Systems</title>
-  <meta name="description" content="Rohitangshu Bose is a software engineer focused on backend systems, distributed systems, concurrency, storage, and reliable infrastructure." />
+  <title>Rohitangshu Bose — Software Engineer | Storage &amp; Distributed Systems</title>
+  <meta name="description" content="Rohitangshu Bose — incoming SDE Intern on AWS Aurora Storage. Builds storage engines, distributed systems and low-latency C++ from scratch." />
   <meta name="author" content="Rohitangshu Bose" />
   <link rel="canonical" href="https://rohitangshu2026.github.io/portfolio/" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Rohitangshu Bose — Software Engineer | Backend &amp; Distributed Systems" />
-  <meta property="og:description" content="Software engineer focused on backend systems, distributed systems, concurrency, storage, and reliable infrastructure." />
+  <meta property="og:title" content="Rohitangshu Bose — Software Engineer | Storage &amp; Distributed Systems" />
+  <meta property="og:description" content="Incoming SDE Intern, AWS Aurora Storage. Storage engines, distributed systems and low-latency C++, built from scratch." />
   <meta property="og:url" content="https://rohitangshu2026.github.io/portfolio/" />
   <meta property="og:image" content="https://rohitangshu2026.github.io/portfolio/profile.jpg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Rohitangshu Bose — Software Engineer" />
-  <meta name="twitter:description" content="Backend systems, distributed systems, concurrency, storage, and reliable infrastructure." />
+  <meta name="twitter:description" content="Storage engines, distributed systems and low-latency C++, built from scratch." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================
-       Palette — warm cream (light) and warm dark
+       Palette — warm cream (light) and warm dark (unchanged theme)
        ========================================================== */
     :root {
       --bg:           #f5f1ea;
@@ -37,7 +36,9 @@
       --hairline:     #c9c0af;
       --accent:       #8b5e34;
       --accent-soft:  rgba(139, 94, 52, 0.08);
-      --photo-shadow: 0 24px 50px -24px rgba(26, 22, 20, 0.28);
+      --accent-glow:  rgba(139, 94, 52, 0.22);
+      --photo-shadow: 0 30px 60px -28px rgba(26, 22, 20, 0.35);
+      --panel-shadow: 0 30px 60px -40px rgba(26, 22, 20, 0.30);
       --skill-icon-bright: 0.85;
 
       --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -54,16 +55,15 @@
       --hairline:     #3a342c;
       --accent:       #d4a574;
       --accent-soft:  rgba(212, 165, 116, 0.10);
-      --photo-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.7);
+      --accent-glow:  rgba(212, 165, 116, 0.28);
+      --photo-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.8);
+      --panel-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.9);
       --skill-icon-bright: 1.6;
     }
 
     * { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
     body {
       margin: 0;
@@ -90,636 +90,7 @@
       margin: 0;
     }
 
-    /* Accessibility: visible focus ring everywhere */
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-      border-radius: 3px;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      z-index: 100;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--accent);
-      padding: .7rem 1.1rem;
-      font-family: var(--mono);
-      font-size: .8rem;
-      border-radius: 6px;
-    }
-    .skip-link:focus { left: 1rem; top: 1rem; }
-
-    /* ==========================================================
-       Header / nav
-       ========================================================== */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: color-mix(in srgb, var(--bg) 85%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: .95rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .nav-mark {
-      font-family: var(--mono);
-      font-size: .92rem;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      align-items: center;
-    }
-
-    .nav-links a {
-      font-family: var(--mono);
-      font-size: .74rem;
-      letter-spacing: .04em;
-      color: var(--muted);
-      position: relative;
-      padding-bottom: 3px;
-      transition: color .2s ease;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a.is-active { color: var(--text); }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      left: 0; right: 100%; bottom: 0;
-      height: 1px;
-      background: var(--accent);
-      transition: right .28s ease;
-    }
-    .nav-links a.is-active::after,
-    .nav-links a:hover::after { right: 0; }
-
-    #theme-toggle {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: color .2s ease, border-color .2s ease;
-    }
-    #theme-toggle:hover { color: var(--text); border-color: var(--hairline); }
-    #theme-toggle svg { width: 15px; height: 15px; }
-    .icon-sun { display: none; }
-    [data-theme="dark"] .icon-moon { display: none; }
-    [data-theme="dark"] .icon-sun  { display: block; }
-
-    /* Scroll progress */
-    .scroll-progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 2px;
-      width: 0;
-      background: var(--accent);
-      z-index: 30;
-      pointer-events: none;
-      transition: width .1s linear;
-    }
-
-    /* ==========================================================
-       Layout
-       ========================================================== */
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    section { scroll-margin-top: 80px; }
-
-    .section {
-      padding: 6.5rem 0 0;
-    }
-
-    /* Centered section heading with a short accent rule beneath */
-    .section-head {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: .95rem;
-      margin-bottom: 2.8rem;
-      text-align: center;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.5rem, 3.2vw, 2rem);
-    }
-
-    .section-head .rule {
-      width: 44px;
-      height: 1px;
-      background: var(--accent);
-    }
-
-    /* ==========================================================
-       Hero — full-viewport, centered
-       ========================================================== */
-    .hero {
-      min-height: calc(100svh - 58px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 3rem 0 4rem;
-      position: relative;
-    }
-
-    .hero-photo {
-      width: 200px;
-      height: 200px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      box-shadow: var(--photo-shadow);
-      margin-bottom: 2rem;
-    }
-
-    /* ---------- Hero entrance ---------- */
-    .hero h1 .letter {
-      display: inline-block;
-      white-space: pre;          /* keeps the space between words */
-      opacity: 0;
-      transform: translateY(.45em);
-      animation: letterPop .5s cubic-bezier(.2, .8, .2, 1) forwards;
-    }
-
-    @keyframes letterPop {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Everything else in the hero rises in behind the name */
-    .hero-photo,
-    .hero-eyebrow,
-    .hero-capability,
-    .hero-tagline,
-    .hero-actions,
-    .hero-secondary {
-      opacity: 0;
-      animation: heroRise .55s ease forwards;
-    }
-
-    @keyframes heroRise {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero-photo      { animation-delay: .05s; }
-    .hero-eyebrow    { animation-delay: .18s; }
-    /* h1 letters run .30s → ~.78s, staggered in JS */
-    .hero-capability { animation-delay: .82s; }
-    .hero-tagline    { animation-delay: .92s; }
-    .hero-actions    { animation-delay: 1.02s; }
-    .hero-secondary  { animation-delay: 1.12s; }
-
-    .hero-eyebrow {
-      font-family: var(--mono);
-      font-size: .82rem;
-      color: var(--accent);
-      letter-spacing: .02em;
-      margin-bottom: 1.1rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.05rem, 8.5vw, 5rem);
-      margin-bottom: .5rem;
-    }
-
-    .hero h1 .accent { color: var(--accent); }
-
-    .hero-capability {
-      font-family: var(--mono);
-      font-size: clamp(.92rem, 2.4vw, 1.28rem);
-      font-weight: 500;
-      color: var(--muted);
-      margin: 0 0 1.6rem;
-      letter-spacing: -0.01em;
-    }
-
-    .hero-capability .sep { color: var(--hairline); }
-
-    .hero-tagline {
-      max-width: 620px;
-      font-size: 1.02rem;
-      line-height: 1.8;
-      margin: 0 0 2.2rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .8rem;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 2rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: .55rem;
-      font-family: var(--mono);
-      font-size: .82rem;
-      padding: .72rem 1.3rem;
-      border-radius: 6px;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      transition: background .2s ease, color .2s ease, transform .2s ease;
-    }
-
-    .btn:hover {
-      background: var(--accent-soft);
-      transform: translateY(-2px);
-    }
-
-    .btn-solid {
-      background: var(--accent);
-      color: var(--bg);
-    }
-    .btn-solid:hover {
-      background: var(--accent);
-      color: var(--bg);
-      opacity: .9;
-    }
-
-    .btn svg { width: 15px; height: 15px; }
-
-    .hero-secondary {
-      display: flex;
-      gap: 1.3rem;
-      align-items: center;
-      font-family: var(--mono);
-      font-size: .74rem;
-      color: var(--muted);
-    }
-
-    .hero-secondary a { transition: color .2s ease; }
-    .hero-secondary a:hover { color: var(--accent); }
-    .hero-secondary .sep { color: var(--hairline); }
-
-    /* ==========================================================
-       About
-       ========================================================== */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.3rem;
-      max-width: 720px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .about-grid p {
-      font-size: 1.02rem;
-      line-height: 1.85;
-      margin: 0;
-    }
-
-    .about-grid strong {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    /* ==========================================================
-       Skills — grouped pill rows
-       ========================================================== */
-    .skills-row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin-top: 1rem;
-    }
-
-    .skill-cell {
-      padding: 2.2rem 1.2rem;
-      text-align: center;
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.7rem;
-      transition: background .3s ease;
-      cursor: default;
-    }
-
-    .skill-cell:last-child { border-right: none; }
-    .skill-cell:hover { background: var(--accent-soft); }
-
-    .skill-cell img {
-      width: 28px;
-      height: 28px;
-      opacity: 0.78;
-      filter: grayscale(1) brightness(var(--skill-icon-bright));
-      transition: opacity .3s ease, transform .4s ease, filter .35s ease;
-    }
-
-    .skill-cell:hover img { opacity: 1; transform: translateY(-3px); }
-
-    .skill-cell h3 {
-      font-size: 1.05rem;
-      margin: 0;
-    }
-
-    .skill-cell p {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin: 0;
-      line-height: 1.75;
-    }
-
-    @media (max-width: 900px) {
-      .skills-row { grid-template-columns: repeat(2, 1fr); }
-      .skill-cell { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-      .skill-cell:nth-child(2n) { border-right: none; }
-      .skill-cell:last-child { border-bottom: none; }
-    }
-
-    @media (max-width: 560px) {
-      .skills-row { grid-template-columns: 1fr; }
-      .skill-cell { border-right: none; border-bottom: 1px solid var(--border); }
-      .skill-cell:last-child { border-bottom: none; }
-    }
-
-    /* ==========================================================
-       Engineering Focus — 2x2 grid
-       ========================================================== */
-    .focus-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .focus-cell {
-      background: var(--bg);
-      padding: 1.8rem 1.7rem;
-      transition: background .25s ease;
-    }
-
-    .focus-cell:hover { background: var(--surface); }
-
-    .focus-cell {
-      text-align: center;
-    }
-
-    .focus-cell h3 {
-      font-size: 1rem;
-      margin-bottom: .8rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: .55rem;
-    }
-
-    .focus-cell h3::before {
-      content: '';
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .focus-cell p {
-      font-family: var(--mono);
-      font-size: .76rem;
-      line-height: 1.9;
-      margin: 0;
-      color: var(--muted);
-    }
-
-    /* ==========================================================
-       Projects
-       ========================================================== */
-    /* ---------- Featured projects: alternating two-column ---------- */
-    .projects-featured {
-      display: grid;
-      gap: 4.5rem;
-      margin-bottom: 4.5rem;
-    }
-
-    .project-featured {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
-      align-items: center;
-      text-align: left;
-    }
-
-    .pf-panel { grid-column: 1; grid-row: 1; }
-    .pf-info  { grid-column: 2; grid-row: 1; }
-    .project-featured:nth-child(even) .pf-panel { grid-column: 2; }
-    .project-featured:nth-child(even) .pf-info  { grid-column: 1; }
-
-    /* The spec panel — a fact sheet in place of a screenshot */
-    .pf-panel {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      overflow: hidden;
-      transition: border-color .25s ease;
-    }
-
-    .project-featured:hover .pf-panel { border-color: var(--hairline); }
-
-    .pf-panel-head {
-      display: flex;
-      align-items: center;
-      gap: .55rem;
-      font-family: var(--mono);
-      font-size: .72rem;
-      color: var(--muted);
-      padding: .75rem 1.15rem;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-2);
-    }
-
-    .pf-panel-head::before {
-      content: '';
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .pf-specs { margin: 0; padding: .3rem 1.15rem .9rem; }
-
-    .pf-specs > div {
-      display: grid;
-      grid-template-columns: 96px 1fr;
-      gap: .9rem;
-      padding: .6rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .pf-specs > div:last-child { border-bottom: none; }
-
-    .pf-specs dt {
-      font-family: var(--mono);
-      font-size: .66rem;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding-top: .12rem;
-    }
-
-    .pf-specs dd {
-      font-family: var(--mono);
-      font-size: .74rem;
-      line-height: 1.6;
-      color: var(--text);
-      margin: 0;
-    }
-
-    /* Info side */
-    .pf-eyebrow {
-      font-family: var(--mono);
-      font-size: .72rem;
-      color: var(--accent);
-      margin: 0 0 .55rem;
-    }
-
-    .project-featured h3 {
-      font-size: clamp(1.25rem, 2.7vw, 1.6rem);
-      margin-bottom: 1.1rem;
-      transition: color .2s ease;
-    }
-    .project-featured:hover h3 { color: var(--accent); }
-
-    .pf-body {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.3rem 1.45rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .pf-body .project-points {
-      max-width: none;
-      margin: 0;
-      text-align: left;
-    }
-
-    .pf-body .project-points li {
-      padding-left: 1.3rem;
-      text-indent: -1.3rem;
-    }
-
-    .pf-tech {
-      font-family: var(--mono);
-      font-size: .72rem;
-      line-height: 1.7;
-      color: var(--muted);
-      margin: 0 0 1.2rem;
-    }
-
-    /* ---------- Compact list for the remaining projects ---------- */
-    .projects-compact {
-      max-width: 860px;
-      margin: 0 auto;
-      border-top: 1px solid var(--border);
-    }
-
-    .project-compact {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: .5rem 2rem;
-      padding: 1.6rem .3rem;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      transition: background .25s ease;
-    }
-
-    .project-compact:hover { background: var(--accent-soft); }
-
-    .project-compact h3 {
-      font-size: 1.02rem;
-      grid-column: 1;
-      transition: color .2s ease;
-    }
-    .project-compact:hover h3 { color: var(--accent); }
-
-    .project-compact .project-link { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
-
-    .pc-desc {
-      grid-column: 1;
-      font-size: .9rem;
-      line-height: 1.65;
-      color: var(--muted);
-      margin: .35rem 0 .5rem;
-    }
-
-    .pc-tech {
-      grid-column: 1;
-      font-family: var(--mono);
-      font-size: .68rem;
-      color: var(--muted);
-      margin: 0;
-    }
-
-
-
-
-
-    /* Bullet list — the "▹" marker */
-    .project-points {
-      list-style: none;
-      margin: 0 auto 1.3rem;
-      padding: 0;
-      max-width: 640px;
-    }
-
-    .project-points li {
-      margin-bottom: .85rem;
-      color: var(--muted);
-      font-size: .96rem;
-      line-height: 1.75;
-    }
-
-    .project-points li:last-child { margin-bottom: 0; }
-
-    .project-points li::before {
-      content: '▹';
-      color: var(--accent);
-      margin-right: .45rem;
-    }
-
-    .project-points code {
+    code {
       font-family: var(--mono);
       font-size: .86em;
       color: var(--text);
@@ -728,262 +99,633 @@
       border-radius: 3px;
     }
 
-    /* Evidence badges — only where the repo actually backs them */
-
-
-
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      font-family: var(--mono);
-      font-size: .76rem;
-      color: var(--text);
-      border-bottom: 1px solid var(--hairline);
-      padding-bottom: 3px;
-      transition: color .2s ease, border-color .2s ease;
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
     }
 
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 100;
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--accent);
+      padding: .7rem 1.1rem;
+      font-family: var(--mono); font-size: .8rem; border-radius: 6px;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    /* ==========================================================
+       Header / nav
+       ========================================================== */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1120px; margin: 0 auto;
+      padding: .95rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+
+    .nav-mark {
+      font-family: var(--mono); font-size: .92rem; font-weight: 700;
+      color: var(--accent); letter-spacing: -0.02em; white-space: nowrap;
+    }
+
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+
+    .nav-links a {
+      font-family: var(--mono); font-size: .74rem; letter-spacing: .04em;
+      color: var(--muted); position: relative; padding-bottom: 3px;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a.is-active { color: var(--text); }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; right: 100%; bottom: 0;
+      height: 1px; background: var(--accent); transition: right .28s ease;
+    }
+    .nav-links a.is-active::after, .nav-links a:hover::after { right: 0; }
+
+    #theme-toggle {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: color .2s ease, border-color .2s ease;
+    }
+    #theme-toggle:hover { color: var(--text); border-color: var(--hairline); }
+    #theme-toggle svg { width: 15px; height: 15px; }
+    .icon-sun { display: none; }
+    [data-theme="dark"] .icon-moon { display: none; }
+    [data-theme="dark"] .icon-sun  { display: block; }
+
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0;
+      background: var(--accent); z-index: 30; pointer-events: none;
+    }
+
+    /* ==========================================================
+       Layout
+       ========================================================== */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+    section { scroll-margin-top: 80px; }
+    .section { padding: 7rem 0 0; }
+
+    .section-head {
+      display: flex; flex-direction: column; align-items: center;
+      gap: .95rem; margin-bottom: 3rem; text-align: center;
+    }
+    .section-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+    .section-head .rule { width: 44px; height: 1px; background: var(--accent); }
+    .section-head .sub {
+      max-width: 560px; margin: 0; font-size: .98rem; line-height: 1.75;
+    }
+
+    /* ==========================================================
+       Hero — the one loud moment: a live sequenced event stream
+       ========================================================== */
+    .hero {
+      min-height: calc(100svh - 58px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 3rem 0 5rem;
+      position: relative;
+      isolation: isolate;
+    }
+
+    #stream {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      z-index: -1;
+      pointer-events: none;
+      opacity: .7;
+      -webkit-mask-image: radial-gradient(ellipse 40% 50% at 50% 50%, transparent 0%, transparent 55%, rgba(0,0,0,.35) 80%, #000 100%);
+              mask-image: radial-gradient(ellipse 40% 50% at 50% 50%, transparent 0%, transparent 55%, rgba(0,0,0,.35) 80%, #000 100%);
+    }
+
+    .hero::after {      /* soft fade into the page below */
+      content: '';
+      position: absolute; left: 50%; bottom: 0; width: 100vw; height: 140px;
+      transform: translateX(-50%);
+      background: linear-gradient(to bottom, transparent, var(--bg));
+      z-index: -1; pointer-events: none;
+    }
+
+    .photo-wrap {
+      position: relative;
+      width: 212px; height: 212px;
+      margin-bottom: 2rem;
+      display: grid; place-items: center;
+    }
+    .photo-wrap svg.orbit {
+      position: absolute; inset: -14px;
+      width: calc(100% + 28px); height: calc(100% + 28px);
+      animation: spin 60s linear infinite;
+      overflow: visible;
+    }
+    .orbit circle.track { fill: none; stroke: var(--hairline); stroke-width: 1; stroke-dasharray: 2 7; }
+    .orbit circle.dot { fill: var(--accent); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-photo {
+      width: 196px; height: 196px; border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--photo-shadow), 0 0 0 6px var(--bg), 0 0 0 7px var(--border);
+    }
+
+    .hero h1 .letter {
+      display: inline-block; white-space: pre;
+      opacity: 0; transform: translateY(.45em);
+      animation: letterPop .5s cubic-bezier(.2, .8, .2, 1) forwards;
+    }
+    @keyframes letterPop { to { opacity: 1; transform: translateY(0); } }
+
+    .photo-wrap, .hero-status, .hero-eyebrow, .hero-capability,
+    .hero-tagline, .hero-actions, .hero-secondary {
+      opacity: 0; animation: heroRise .55s ease forwards;
+    }
+    @keyframes heroRise {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .photo-wrap      { animation-delay: .05s; }
+    .hero-eyebrow    { animation-delay: .18s; }
+    .hero-capability { animation-delay: .82s; }
+    .hero-status     { animation-delay: .92s; }
+    .hero-tagline    { animation-delay: 1.0s; }
+    .hero-actions    { animation-delay: 1.1s; }
+    .hero-secondary  { animation-delay: 1.2s; }
+
+    .hero-eyebrow {
+      font-family: var(--mono); font-size: .82rem; color: var(--accent);
+      letter-spacing: .02em; margin: 0 0 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 9vw, 5.8rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      margin-bottom: .6rem;
+    }
+    .hero h1 .accent { color: var(--accent); }
+
+    .hero-capability {
+      font-family: var(--mono);
+      font-size: clamp(.92rem, 2.4vw, 1.28rem);
+      font-weight: 500; color: var(--muted);
+      margin: 0 0 1.5rem; letter-spacing: -0.01em;
+    }
+    .hero-capability .sep { color: var(--hairline); }
+
+    .hero-status {
+      display: inline-flex; align-items: center; gap: .65rem;
+      font-family: var(--mono); font-size: .78rem; color: var(--text);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border: 1px solid var(--border);
+      padding: .5rem 1rem .5rem .8rem;
+      border-radius: 999px;
+      margin-bottom: 1.8rem;
+      backdrop-filter: blur(6px);
+    }
+    .hero-status .pulse {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 0 var(--accent-glow);
+      animation: pulse 2.4s ease-out infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 var(--accent-glow); }
+      70%  { box-shadow: 0 0 0 9px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+    .hero-status b { font-weight: 700; color: var(--accent); }
+
+    .hero-tagline {
+      max-width: 640px; font-size: 1.04rem; line-height: 1.8; margin: 0 0 2.2rem;
+    }
+    .hero-tagline strong { color: var(--text); font-weight: 500; }
+
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: .8rem;
+      justify-content: center; align-items: center; margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .55rem;
+      font-family: var(--mono); font-size: .82rem;
+      padding: .74rem 1.35rem; border-radius: 6px;
+      border: 1px solid var(--accent); color: var(--accent);
+      background: color-mix(in srgb, var(--bg) 70%, transparent);
+      transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover { background: var(--accent-soft); transform: translateY(-2px); }
+    .btn-solid { background: var(--accent); color: var(--bg); }
+    .btn-solid:hover {
+      background: var(--accent); color: var(--bg);
+      box-shadow: 0 12px 28px -12px var(--accent-glow);
+    }
+    .btn svg { width: 15px; height: 15px; }
+
+    .hero-secondary {
+      display: flex; gap: 1.3rem; align-items: center;
+      font-family: var(--mono); font-size: .74rem; color: var(--muted);
+    }
+    .hero-secondary a { transition: color .2s ease; }
+    .hero-secondary a:hover { color: var(--accent); }
+    .hero-secondary .sep { color: var(--hairline); }
+
+    .stream-legend {
+      position: absolute; bottom: 1.6rem; left: 0; right: 0;
+      display: flex; justify-content: center; gap: 1.4rem; flex-wrap: wrap;
+      font-family: var(--mono); font-size: .66rem; color: var(--muted);
+      opacity: 0; animation: heroRise .6s ease 1.6s forwards;
+    }
+    .stream-legend span { display: inline-flex; align-items: center; gap: .45rem; }
+    .stream-legend i {
+      width: 14px; height: 9px; border-radius: 2px; display: inline-block;
+      border: 1px solid var(--hairline); background: var(--surface);
+    }
+    .stream-legend i.lost { border-style: dashed; border-color: var(--accent); background: transparent; }
+    .stream-legend i.rec  { background: var(--accent); border-color: var(--accent); }
+
+    /* ==========================================================
+       Proof strip — real figures from shipped code
+       ========================================================== */
+    .proof {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .proof-cell {
+      padding: 2rem 1.3rem; text-align: center;
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: .45rem; align-items: center;
+    }
+    .proof-cell:last-child { border-right: none; }
+    .proof-num {
+      font-family: var(--mono); font-weight: 800;
+      font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+      letter-spacing: -0.04em; color: var(--text); line-height: 1;
+    }
+    .proof-num small { font-size: .5em; color: var(--accent); font-weight: 700; margin-left: .15em; letter-spacing: 0; }
+    .proof-cell p { margin: 0; font-size: .82rem; line-height: 1.55; max-width: 220px; }
+    .proof-cell a { font-family: var(--mono); font-size: .68rem; color: var(--accent); }
+
+    /* ==========================================================
+       About
+       ========================================================== */
+    .about-grid {
+      display: grid; gap: 1.3rem; max-width: 720px; margin: 0 auto; text-align: center;
+    }
+    .about-grid p { font-size: 1.03rem; line-height: 1.85; margin: 0; }
+    .about-grid p.lead {
+      font-family: var(--mono); font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      color: var(--text); line-height: 1.55; letter-spacing: -0.01em;
+    }
+    .about-grid strong { color: var(--text); font-weight: 500; }
+
+    /* ==========================================================
+       Experience
+       ========================================================== */
+    .xp {
+      max-width: 880px; margin: 0 auto;
+      position: relative;
+      border: 1px solid var(--border); border-radius: 14px;
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: var(--panel-shadow);
+      display: grid; grid-template-columns: 220px 1fr;
+    }
+    .xp::before {   /* thin accent edge */
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: var(--accent);
+    }
+    .xp-side {
+      padding: 2rem 1.6rem; border-right: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex; flex-direction: column; gap: .9rem; justify-content: center;
+    }
+    .xp-org { font-family: var(--mono); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em; color: var(--text); }
+    .xp-meta { font-family: var(--mono); font-size: .74rem; color: var(--muted); line-height: 1.8; margin: 0; }
+    .xp-tag {
+      align-self: flex-start;
+      font-family: var(--mono); font-size: .7rem; color: var(--accent);
+      border: 1px solid var(--accent); border-radius: 999px; padding: .2rem .65rem;
+    }
+    .xp-main { padding: 2rem 2.1rem; }
+    .xp-main h3 { font-size: 1.2rem; margin-bottom: .35rem; }
+    .xp-team { font-family: var(--mono); font-size: .8rem; color: var(--accent); margin: 0 0 1.1rem; }
+    .xp-main p.body { margin: 0 0 1.1rem; font-size: .96rem; line-height: 1.8; }
+    .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .chips span {
+      font-family: var(--mono); font-size: .7rem; color: var(--text);
+      border: 1px solid var(--border); background: var(--bg);
+      padding: .25rem .6rem; border-radius: 5px;
+    }
+
+    /* ==========================================================
+       Education timeline + achievements
+       ========================================================== */
+    .edu-wrap { position: relative; max-width: 980px; margin: 0 auto; }
+    .edu-wrap::before {
+      content: ''; position: absolute; left: 50%; top: .5rem; bottom: .5rem;
+      width: 1px; background: var(--border); transform: translateX(-50%);
+    }
+    .edu-item {
+      display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center;
+      margin-bottom: 3.4rem;
+    }
+    .edu-item:last-child { margin-bottom: 0; }
+    .edu-node {
+      grid-column: 2; justify-self: center;
+      width: 11px; height: 11px; border-radius: 50%;
+      border: 1.5px solid var(--accent); background: var(--bg);
+      position: relative; z-index: 1;
+      transition: background .25s ease, box-shadow .25s ease;
+    }
+    .edu-item:first-child .edu-node { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+    .edu-item:hover .edu-node { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+    .edu-card { grid-column: 1; grid-row: 1; }
+    .edu-year { grid-column: 3; grid-row: 1; text-align: left; padding-left: .2rem; }
+    .edu-item:nth-child(even) .edu-card { grid-column: 3; }
+    .edu-item:nth-child(even) .edu-year { grid-column: 1; text-align: right; padding-left: 0; padding-right: .2rem; }
+
+    .edu-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.5rem 1.6rem; text-align: left;
+      transition: border-color .25s ease, transform .25s ease;
+    }
+    .edu-item:hover .edu-card { border-color: var(--hairline); transform: translateY(-2px); }
+    .edu-year { font-family: var(--mono); font-size: .74rem; color: var(--accent); letter-spacing: .03em; }
+    .edu-year span { display: block; color: var(--muted); margin-top: .2rem; }
+    .edu-card h3 { font-size: 1.02rem; margin-bottom: .3rem; }
+    .edu-inst { font-family: var(--mono); font-size: .78rem; color: var(--accent); margin: 0 0 .9rem; }
+
+    .ticks { list-style: none; margin: 0; padding: 0; }
+    .ticks li {
+      font-size: .84rem; line-height: 1.65; color: var(--muted); margin-bottom: .3rem;
+      padding-left: 1.15rem; text-indent: -1.15rem;
+    }
+    .ticks li:last-child { margin-bottom: 0; }
+    .ticks li::before { content: '▹'; color: var(--accent); margin-right: .45rem; }
+
+    .awards {
+      max-width: 880px; margin: 4rem auto 0;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    .award { background: var(--bg); padding: 1.6rem 1.4rem; text-align: center; transition: background .25s ease; }
+    .award:hover { background: var(--surface); }
+    .award-rank { font-family: var(--mono); font-weight: 800; font-size: 1.55rem; letter-spacing: -0.03em; color: var(--text); line-height: 1.1; }
+    .award-rank small { font-size: .55em; color: var(--accent); font-weight: 700; letter-spacing: 0; }
+    .award p { margin: .5rem 0 0; font-size: .82rem; line-height: 1.55; }
+
+    /* ==========================================================
+       Skills
+       ========================================================== */
+    .skills-row {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .skill-cell {
+      padding: 2.2rem 1.2rem; text-align: center;
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; gap: .7rem;
+      transition: background .3s ease; cursor: default;
+    }
+    .skill-cell:last-child { border-right: none; }
+    .skill-cell:hover { background: var(--accent-soft); }
+    .skill-cell img {
+      width: 28px; height: 28px; opacity: .78;
+      filter: grayscale(1) brightness(var(--skill-icon-bright));
+      transition: opacity .3s ease, transform .4s ease, filter .35s ease;
+    }
+    .skill-cell:hover img { opacity: 1; transform: translateY(-3px); filter: none; }
+    .skill-cell h3 { font-size: 1.05rem; }
+    .skill-cell p { font-family: var(--mono); font-size: .72rem; margin: 0; line-height: 1.8; }
+
+    /* ==========================================================
+       Projects
+       ========================================================== */
+    .projects-featured { display: grid; gap: 6rem; margin-bottom: 5.5rem; }
+
+    .project-featured {
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem;
+      align-items: center; text-align: left;
+    }
+    .pf-panel { grid-column: 1; grid-row: 1; }
+    .pf-info  { grid-column: 2; grid-row: 1; }
+    .project-featured:nth-child(even) { grid-template-columns: 1fr 1.05fr; }
+    .project-featured:nth-child(even) .pf-panel { grid-column: 2; }
+    .project-featured:nth-child(even) .pf-info  { grid-column: 1; }
+
+    .pf-panel {
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface); overflow: hidden;
+      box-shadow: var(--panel-shadow);
+      transition: border-color .25s ease, transform .35s ease;
+    }
+    .project-featured:hover .pf-panel { border-color: var(--hairline); transform: translateY(-3px); }
+
+    .pf-panel-head {
+      display: flex; align-items: center; gap: .5rem;
+      font-family: var(--mono); font-size: .72rem; color: var(--muted);
+      padding: .7rem 1.1rem; border-bottom: 1px solid var(--border); background: var(--surface-2);
+    }
+    .pf-panel-head .dots { display: inline-flex; gap: 5px; margin-right: .35rem; }
+    .pf-panel-head .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--hairline); display: block; }
+    .pf-panel-head .dots i:first-child { background: var(--accent); }
+    .pf-panel-head .lang { margin-left: auto; color: var(--accent); }
+
+    .pf-diagram {
+      padding: 1.2rem 1.1rem .6rem;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0) 0 0 / 16px 16px;
+    }
+    .pf-diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .pf-diagram .cap { font-family: var(--mono); font-size: .64rem; color: var(--muted); margin: .4rem 0 0; text-align: center; }
+
+    /* Shared diagram vocabulary */
+    .d-box   { fill: var(--bg); stroke: var(--hairline); stroke-width: 1; }
+    .d-acc   { fill: var(--accent); stroke: var(--accent); }
+    .d-soft  { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
+    .d-lost  { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 3; }
+    .d-line  { stroke: var(--hairline); stroke-width: 1; fill: none; }
+    .d-aline { stroke: var(--accent); stroke-width: 1.2; fill: none; }
+    .d-dash  { stroke: var(--accent); stroke-width: 1; fill: none; stroke-dasharray: 3 3; }
+    .d-t     { font-family: var(--mono); font-size: 10px; fill: var(--text); }
+    .d-tm    { font-family: var(--mono); font-size: 9px;  fill: var(--muted); }
+    .d-ta    { font-family: var(--mono); font-size: 10px; fill: var(--bg); font-weight: 700; }
+    .d-tacc  { font-family: var(--mono); font-size: 9px;  fill: var(--accent); }
+
+    .pf-specs { margin: 0; padding: .3rem 1.15rem .8rem; }
+    .pf-specs > div {
+      display: grid; grid-template-columns: 96px 1fr; gap: .9rem;
+      padding: .55rem 0; border-bottom: 1px solid var(--border);
+    }
+    .pf-specs > div:last-child { border-bottom: none; }
+    .pf-specs dt {
+      font-family: var(--mono); font-size: .64rem; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--muted); padding-top: .12rem;
+    }
+    .pf-specs dd { font-family: var(--mono); font-size: .73rem; line-height: 1.6; color: var(--text); margin: 0; }
+
+    .pf-kicker { font-family: var(--mono); font-size: .72rem; color: var(--accent); margin: 0 0 .55rem; }
+    .project-featured h3 {
+      font-size: clamp(1.35rem, 2.8vw, 1.75rem); margin-bottom: .9rem;
+      transition: color .2s ease;
+    }
+    .project-featured:hover h3 { color: var(--accent); }
+
+    .pf-metric {
+      display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap;
+      margin: 0 0 1.2rem; padding: .85rem 1.1rem;
+      border-left: 2px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 8px 8px 0;
+    }
+    .pf-metric b {
+      font-family: var(--mono); font-weight: 800; font-size: 1.55rem;
+      letter-spacing: -0.04em; color: var(--text); line-height: 1;
+    }
+    .pf-metric span { font-size: .86rem; color: var(--muted); line-height: 1.5; flex: 1; min-width: 180px; }
+
+    .project-points { list-style: none; margin: 0 0 1.2rem; padding: 0; }
+    .project-points li {
+      margin-bottom: .75rem; color: var(--muted); font-size: .95rem; line-height: 1.72;
+      padding-left: 1.3rem; text-indent: -1.3rem;
+    }
+    .project-points li:last-child { margin-bottom: 0; }
+    .project-points li::before { content: '▹'; color: var(--accent); margin-right: .45rem; }
+
+    .pf-tech { font-family: var(--mono); font-size: .72rem; line-height: 1.7; color: var(--muted); margin: 0 0 1.2rem; }
+
+    .project-link {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: var(--mono); font-size: .76rem; color: var(--text);
+      border-bottom: 1px solid var(--hairline); padding-bottom: 3px;
+      transition: color .2s ease, border-color .2s ease;
+    }
     .project-link:hover { color: var(--accent); border-color: var(--accent); }
     .project-link .arrow { transition: transform .2s ease; display: inline-block; }
     .project-link:hover .arrow { transform: translateX(3px); }
 
-    /* ==========================================================
-       Education — compact
-       ========================================================== */
-    .edu-wrap {
-      position: relative;
-      max-width: 980px;
-      margin: 0 auto;
-    }
+    .also-head { text-align: center; margin-bottom: 1.6rem; }
+    .also-head h3 { font-size: 1.1rem; }
 
-    /* The vertical spine */
-    .edu-wrap::before {
-      content: '';
-      position: absolute;
-      left: 50%;
-      top: .5rem;
-      bottom: .5rem;
-      width: 1px;
-      background: var(--border);
-      transform: translateX(-50%);
+    .projects-compact {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+      background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
     }
-
-    .edu-item {
-      display: grid;
-      grid-template-columns: 1fr 44px 1fr;
-      align-items: center;
-      margin-bottom: 3.4rem;
+    .project-compact {
+      background: var(--bg); padding: 1.6rem 1.6rem 1.5rem; text-align: left;
+      display: flex; flex-direction: column; gap: .5rem;
+      transition: background .25s ease;
     }
-    .edu-item:last-child { margin-bottom: 0; }
-
-    /* Node sits on the spine, masking the line behind it */
-    .edu-node {
-      grid-column: 2;
-      justify-self: center;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      border: 1.5px solid var(--accent);
-      background: var(--bg);
-      position: relative;
-      z-index: 1;
-      transition: background .25s ease, box-shadow .25s ease;
-    }
-
-    .edu-item:hover .edu-node {
-      background: var(--accent);
-      box-shadow: 0 0 0 4px var(--accent-soft);
-    }
-
-    /* Default (odd): card left, date right */
-    .edu-card { grid-column: 1; grid-row: 1; }
-    .edu-year { grid-column: 3; grid-row: 1; text-align: left; padding-left: .2rem; }
-
-    /* Even: mirrored */
-    .edu-item:nth-child(even) .edu-card { grid-column: 3; }
-    .edu-item:nth-child(even) .edu-year {
-      grid-column: 1;
-      text-align: right;
-      padding-left: 0;
-      padding-right: .2rem;
-    }
-
-    .edu-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem 1.6rem;
-      text-align: left;
-      transition: border-color .25s ease, transform .25s ease;
-    }
-
-    .edu-item:hover .edu-card {
-      border-color: var(--hairline);
-      transform: translateY(-2px);
-    }
-
-    .edu-year {
-      font-family: var(--mono);
-      font-size: .74rem;
-      color: var(--accent);
-      letter-spacing: .03em;
-    }
-
-    .edu-card h3 {
-      font-size: 1.02rem;
-      margin-bottom: .3rem;
-    }
-
-    .edu-inst {
-      font-family: var(--mono);
-      font-size: .78rem;
-      color: var(--accent);
-      margin: 0 0 .9rem;
-    }
-
-    .edu-courses {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .edu-courses li {
-      font-size: .82rem;
-      line-height: 1.65;
-      color: var(--muted);
-      margin-bottom: .3rem;
-      /* hanging indent so wrapped lines align under the text, not the marker */
-      padding-left: 1.15rem;
-      text-indent: -1.15rem;
-    }
-    .edu-courses li:last-child { margin-bottom: 0; }
-
-    .edu-courses li::before {
-      content: '▹';
-      color: var(--accent);
-      margin-right: .45rem;
-    }
+    .project-compact:hover { background: var(--surface); }
+    .project-compact h3 { font-size: 1rem; transition: color .2s ease; }
+    .project-compact:hover h3 { color: var(--accent); }
+    .pc-desc { font-size: .89rem; line-height: 1.65; margin: 0; flex: 1; }
+    .pc-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-top: .4rem; }
+    .pc-tech { font-family: var(--mono); font-size: .67rem; color: var(--muted); margin: 0; line-height: 1.6; }
 
     /* ==========================================================
        Contact
        ========================================================== */
     #contact { text-align: center; }
-
     .contact-inner {
-      max-width: 580px;
-      margin: 0 auto;
+      max-width: 760px; margin: 0 auto; position: relative;
+      padding: 4.2rem 2rem;
+      border: 1px solid var(--border); border-radius: 16px;
+      background:
+        radial-gradient(ellipse 60% 80% at 50% 0%, var(--accent-soft), transparent 70%),
+        var(--surface);
+      box-shadow: var(--panel-shadow);
+      overflow: hidden;
     }
-
-    .contact-eyebrow {
-      font-family: var(--mono);
-      font-size: .8rem;
-      color: var(--muted);
-      margin: 0 0 1rem;
+    .contact-inner .seq {
+      font-family: var(--mono); font-size: .72rem; color: var(--accent); margin: 0 0 1rem;
     }
-    .contact-eyebrow .num { color: var(--accent); }
+    .contact-inner h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); letter-spacing: -0.035em; margin-bottom: 1.2rem; }
+    .contact-inner p { max-width: 560px; margin: 0 auto 2.2rem; font-size: 1.02rem; line-height: 1.8; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
 
-    .contact-inner h2 {
-      font-size: clamp(1.7rem, 5vw, 2.6rem);
-      margin-bottom: 1.2rem;
-    }
-
-    .contact-inner p {
-      font-size: 1.02rem;
-      line-height: 1.8;
-      margin: 0 0 2.2rem;
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .8rem;
-      justify-content: center;
-    }
-
-    /* ==========================================================
-       Footer
-       ========================================================== */
     footer {
-      margin-top: 7rem;
-      padding: 2.2rem 0 2.6rem;
+      margin-top: 6rem; padding: 2.2rem 0 2.6rem;
       border-top: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: .72rem;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      gap: 1rem;
+      font-family: var(--mono); font-size: .72rem; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem;
     }
-
-    .footer-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
     .footer-links a { transition: color .2s ease; }
     .footer-links a:hover { color: var(--accent); }
 
     /* ==========================================================
-       Reveal — fast and subtle
+       Reveal
        ========================================================== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity .45s ease, transform .45s ease;
-    }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
     .reveal.visible { opacity: 1; transform: none; }
 
     /* ==========================================================
        Responsive
        ========================================================== */
+    @media (max-width: 900px) {
+      .skills-row { grid-template-columns: repeat(2, 1fr); }
+      .skill-cell { border-bottom: 1px solid var(--border); }
+      .skill-cell:nth-child(2n) { border-right: none; }
+      .skill-cell:last-child { border-bottom: none; grid-column: 1 / -1; }
+      .proof { grid-template-columns: repeat(2, 1fr); }
+      .proof-cell:nth-child(2) { border-right: none; }
+      .proof-cell:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+    }
+
     @media (max-width: 860px) {
       .nav-links { gap: 1rem; }
-      .focus-grid { grid-template-columns: 1fr; }
-
-      /* Education timeline collapses to a single left-hand spine */
       .edu-wrap::before { left: 5px; transform: none; }
-
       .edu-item {
-        grid-template-columns: 11px 1fr;
-        column-gap: 1.3rem;
-        row-gap: .55rem;
-        align-items: start;
-        margin-bottom: 2.6rem;
+        grid-template-columns: 11px 1fr; column-gap: 1.3rem; row-gap: .55rem;
+        align-items: start; margin-bottom: 2.6rem;
       }
+      .edu-node, .edu-item:nth-child(even) .edu-node { grid-column: 1; grid-row: 1; margin-top: .35rem; }
+      .edu-year, .edu-item:nth-child(even) .edu-year { grid-column: 2; grid-row: 1; text-align: left; padding: 0; }
+      .edu-year span { display: inline; margin-left: .6rem; }
+      .edu-card, .edu-item:nth-child(even) .edu-card { grid-column: 2; grid-row: 2; }
 
-      .edu-node,
-      .edu-item:nth-child(even) .edu-node { grid-column: 1; grid-row: 1; margin-top: .35rem; }
-
-      .edu-year,
-      .edu-item:nth-child(even) .edu-year {
-        grid-column: 2;
-        grid-row: 1;
-        text-align: left;
-        padding: 0;
-      }
-
-      .edu-card,
-      .edu-item:nth-child(even) .edu-card { grid-column: 2; grid-row: 2; }
-
-      /* Featured projects stack — info first, spec panel below */
-      .project-featured { grid-template-columns: 1fr; gap: 1.5rem; }
+      .project-featured, .project-featured:nth-child(even) { grid-template-columns: 1fr; gap: 1.6rem; }
       .pf-info,  .project-featured:nth-child(even) .pf-info  { grid-column: 1; grid-row: 1; }
       .pf-panel, .project-featured:nth-child(even) .pf-panel { grid-column: 1; grid-row: 2; }
-      .projects-featured { gap: 3.5rem; margin-bottom: 3.5rem; }
+      .projects-featured { gap: 4.5rem; margin-bottom: 4rem; }
+      .projects-compact { grid-template-columns: 1fr; }
 
-      .project-compact { grid-template-columns: 1fr; }
-      .project-compact .project-link { grid-column: 1; grid-row: auto; margin-top: .6rem; }
+      .xp { grid-template-columns: 1fr; }
+      .xp-side { border-right: none; border-bottom: 1px solid var(--border); }
+      .awards { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
       .nav-links a[data-section] { display: none; }
-      .nav-links a.always { display: inline-flex; }
-      .section { padding-top: 4.5rem; }
+      .section { padding-top: 5rem; }
       .container { padding: 0 1.1rem; }
-      .hero { min-height: auto; padding: 3.5rem 0 3rem; }
-      .hero-photo { width: 146px; height: 146px; margin-bottom: 1.6rem; }
-      .project { padding: 2.2rem 0; }
-      footer { flex-direction: column; align-items: center; text-align: center; }
+      .hero { min-height: auto; padding: 3.5rem 0 5rem; }
+      .photo-wrap { width: 160px; height: 160px; margin-bottom: 1.6rem; }
+      .hero-photo { width: 146px; height: 146px; }
+      .hero-status { font-size: .7rem; border-radius: 14px; text-align: left; }
+      .stream-legend { display: none; }
+      .proof { grid-template-columns: 1fr; }
+      .proof-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .proof-cell:last-child { border-bottom: none; }
+      .skills-row { grid-template-columns: 1fr; }
+      .skill-cell { border-right: none; }
+      .xp-main { padding: 1.6rem 1.4rem; }
+      .contact-inner { padding: 3rem 1.3rem; }
+      .pc-foot { flex-direction: column; align-items: flex-start; }
     }
 
     @media (max-width: 380px) {
@@ -991,21 +733,12 @@
       .hero-actions .btn { width: 100%; justify-content: center; }
     }
 
-    /* ==========================================================
-       Reduced motion
-       ========================================================== */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .btn:hover, .project-link:hover .arrow { transform: none; }
-
-      /* Hero entrance: land on the final state immediately */
-      .hero h1 .letter,
-      .hero-photo, .hero-eyebrow, .hero-capability,
-      .hero-tagline, .hero-actions, .hero-secondary {
-        opacity: 1;
-        transform: none;
-        animation: none;
+      .hero h1 .letter, .photo-wrap, .hero-status, .hero-eyebrow, .hero-capability,
+      .hero-tagline, .hero-actions, .hero-secondary, .stream-legend {
+        opacity: 1; transform: none; animation: none;
       }
       *, *::before, *::after {
         animation-duration: .01ms !important;
@@ -1015,6 +748,7 @@
     }
   </style>
 </head>
+
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -1023,14 +757,15 @@
     <nav class="nav" aria-label="Primary">
       <a href="#top" class="nav-mark">rb&#47;&#47;</a>
       <div class="nav-links">
-        <a href="#about"     data-section="about">About</a>
-        <a href="#education" data-section="education">Education</a>
-        <a href="#skills"    data-section="skills">Skills</a>
-        <a href="#projects"  data-section="projects">Projects</a>
-        <a href="#contact"   data-section="contact">Contact</a>
-        <button id="theme-toggle" class="always" onclick="toggleTheme()" aria-label="Toggle dark mode">
+        <a href="#about"      data-section="about">About</a>
+        <a href="#experience" data-section="experience">Experience</a>
+        <a href="#education"  data-section="education">Education</a>
+        <a href="#skills"     data-section="skills">Skills</a>
+        <a href="#projects"   data-section="projects">Projects</a>
+        <a href="#contact"    data-section="contact">Contact</a>
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
           </svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -1045,39 +780,84 @@
     <div id="top" class="container">
 
       <!-- ============================ HERO ============================ -->
-      <section class="hero">
-        <img class="hero-photo" src="profile.jpg" width="200" height="200"
-             alt="Portrait of Rohitangshu Bose" />
+      <section class="hero" aria-label="Introduction">
+        <canvas id="stream" aria-hidden="true"></canvas>
+
+        <div class="photo-wrap">
+          <svg class="orbit" viewBox="0 0 240 240" aria-hidden="true">
+            <circle class="track" cx="120" cy="120" r="118"/>
+            <circle class="dot" cx="120" cy="2" r="3.5"/>
+          </svg>
+          <img class="hero-photo" src="profile.jpg" width="196" height="196" alt="Portrait of Rohitangshu Bose" />
+        </div>
 
         <p class="hero-eyebrow">Hi, I am</p>
 
         <h1>Rohitangshu <span class="accent">Bose</span></h1>
 
         <p class="hero-capability">
-          Software Engineer <span class="sep">&middot;</span> Backend <span class="sep">&middot;</span> Distributed Systems
+          Storage <span class="sep">&middot;</span> Distributed Systems <span class="sep">&middot;</span> Low-latency C++
+        </p>
+
+        <p class="hero-status">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>Incoming SDE Intern, <b>AWS Aurora Storage</b> &mdash; Jan 2027</span>
         </p>
 
         <p class="hero-tagline">
-          I build reliable backend systems and distributed infrastructure — from concurrent
-          network services and storage engines to data pipelines and production-style APIs.
+          I build the layer underneath: <strong>storage engines, replicated stores and feed
+          handlers</strong>, written from scratch and tested until the failure cases are boring.
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-solid" href="https://github.com/Rohitangshu2026" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+          <a class="btn btn-solid" href="#projects">See the work</a>
+          <a class="btn" href="https://github.com/Rohitangshu2026" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
             GitHub
           </a>
           <a class="btn" href="https://www.linkedin.com/in/rohitangshu-bose/" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57zM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.75V1.75C24 .78 23.2 0 22.22 0z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
             LinkedIn
           </a>
         </div>
 
         <p class="hero-secondary">
-          <a href="#projects">Selected work</a>
+          <a href="mailto:rbose2002@gmail.com">rbose2002@gmail.com</a>
           <span class="sep">&middot;</span>
           <a href="https://leetcode.com/u/Rohit2026/" target="_blank" rel="noopener noreferrer">LeetCode</a>
         </p>
+
+        <div class="stream-legend" aria-hidden="true">
+          <span><i></i>event applied in sequence</span>
+          <span><i class="lost"></i>lost on the link</span>
+          <span><i class="rec"></i>recovered by retransmission</span>
+        </div>
+      </section>
+
+      <!-- ============================ PROOF ============================ -->
+      <section class="reveal" aria-label="Highlights">
+        <div class="proof">
+          <div class="proof-cell">
+            <div class="proof-num">20.4<small>M ev/s</small></div>
+            <p>Feed handler throughput on a clean stream, 49 ns per event</p>
+            <a href="#p-feed">feed handler</a>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-num">0<small>wrong books</small></div>
+            <p>Across ~880,000 checks, at loss rates from 0% to 50%</p>
+            <a href="#p-feed">feed handler</a>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-num">2&times;<small>every chunk</small></div>
+            <p>Replicated on separate workers, repaired after a worker dies</p>
+            <a href="#p-store">object store</a>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-num">50<small>/ 200</small></div>
+            <p>200 concurrent buyers, 50 seats, exactly 50 tickets sold</p>
+            <a href="#p-evently">evently</a>
+          </div>
+        </div>
       </section>
 
       <!-- ============================ ABOUT ============================ -->
@@ -1087,30 +867,56 @@
           <div class="rule" aria-hidden="true"></div>
         </div>
         <div class="about-grid">
+          <p class="lead">I like understanding how software works when things get complicated.</p>
           <p>
-            I like understanding how software works when things get complicated.
+            It started with an Arduino in school &mdash; changing a number to make an LED blink
+            faster, then a Snake game in C++ and a line-following robot. The habit stuck: when I
+            want to understand something, I build it.
           </p>
           <p>
-            Most of my time goes into backend and systems projects where there is something
-            interesting to figure out &mdash; how multiple clients can safely update the same
-            data, how a service behaves when something fails halfway through, how data gets
-            stored and recovered, or what is actually happening underneath an abstraction.
+            So far that has meant a <strong>Redis-style key-value store</strong>, a
+            <strong>SQLite-style engine with a persistent B+ tree</strong>, a
+            <strong>replicated object store</strong> that survives a dead worker, and a
+            <strong>C++20 market-data feed handler</strong> that rebuilds an exchange&rsquo;s order
+            book from a lossy stream. The questions I chase are the ones underneath: what happens
+            when two clients write at once, when a node dies halfway through, when bytes on disk
+            go bad.
           </p>
           <p>
-            That has led me to build things from scratch: a Redis-style key-value store, a
-            small SQL engine, concurrent network services, a Java data-pipeline framework, and
-            production-style Spring Boot applications. I enjoy working close to the system
-            &mdash; C/C++, POSIX, TCP/IP, concurrency and storage &mdash; but I also like
-            building at the application layer with Java, Spring Boot, SQL, Docker, and
-            Kubernetes.
-          </p>
-          <p>
-            I&rsquo;m currently pursuing my M.Tech in Computer Science at IIIT Bangalore.
-            I&rsquo;m looking for opportunities where I can work with engineers who care about
-            building things properly, learn from problems I haven&rsquo;t encountered before,
-            and contribute to software that people actually depend on.
+            I&rsquo;m doing my M.Tech in Computer Science at IIIT Bangalore and joining
+            <strong>Amazon&rsquo;s Aurora Storage</strong> org as an SDE intern in January 2027.
+            I&rsquo;m looking for full-time roles from 2027 with engineers who care about building
+            things properly.
           </p>
         </div>
+      </section>
+
+      <!-- ============================ EXPERIENCE ============================ -->
+      <section id="experience" class="section reveal">
+        <div class="section-head">
+          <h2>Experience</h2>
+          <div class="rule" aria-hidden="true"></div>
+        </div>
+
+        <article class="xp">
+          <div class="xp-side">
+            <div class="xp-org">Amazon</div>
+            <p class="xp-meta">Amazon Web Services<br/>Bengaluru, India<br/>Jan 2027 &ndash; Jun 2027</p>
+            <span class="xp-tag">Incoming</span>
+          </div>
+          <div class="xp-main">
+            <h3>Software Development Engineer Intern (DB)</h3>
+            <p class="xp-team">Amazon Aurora &mdash; Storage</p>
+            <p class="body">
+              Joining the Bengaluru team behind Aurora&rsquo;s distributed storage layer, the part of
+              the database that keeps data durable and replicated across availability zones.
+              Selected through IIIT Bangalore&rsquo;s on-campus process.
+            </p>
+            <div class="chips">
+              <span>C++</span><span>Rust</span><span>Distributed storage</span><span>Databases</span>
+            </div>
+          </div>
+        </article>
       </section>
 
       <!-- ============================ EDUCATION ============================ -->
@@ -1121,36 +927,49 @@
         </div>
 
         <div class="edu-wrap">
-
           <div class="edu-item">
             <div class="edu-card">
-              <h3>MTech, Computer Science &amp; Engineering</h3>
+              <h3>M.Tech, Computer Science &amp; Engineering</h3>
               <p class="edu-inst">International Institute of Information Technology, Bangalore</p>
-              <ul class="edu-courses">
-                <li>Distributed Computing &middot; Cloud Computing &middot; System Software</li>
-                <li>Software Architecture &amp; Design Practices &middot; Design Patterns</li>
-                <li>Algorithms &middot; Data Modeling &middot; NoSQL</li>
-                <li>Software Production Engineering &middot; Enterprise Software Development</li>
+              <ul class="ticks">
+                <li>Distributed Computing &middot; Cloud Computing &middot; Systems Software</li>
+                <li>Software Architecture &amp; Design Practices &middot; Enterprise Software Development</li>
+                <li>Algorithms &middot; Data Modelling &middot; NoSQL Systems</li>
+                <li>Software Production Engineering &middot; Machine Learning</li>
               </ul>
             </div>
             <div class="edu-node" aria-hidden="true"></div>
-            <div class="edu-year">2025 — 2027 &middot; Current</div>
+            <div class="edu-year">2025 &mdash; 2027<span>In progress</span></div>
           </div>
 
           <div class="edu-item">
             <div class="edu-card">
-              <h3>BTech, Computer Science &amp; Engineering (AIML)</h3>
+              <h3>B.Tech, Computer Science &amp; Engineering (AIML)</h3>
               <p class="edu-inst">Institute of Engineering and Management, Kolkata</p>
-              <ul class="edu-courses">
+              <ul class="ticks">
                 <li>Operating Systems &middot; Computer Networks &middot; DBMS</li>
                 <li>Data Structures &amp; Algorithms &middot; OOP</li>
                 <li>Machine Learning &middot; Deep Learning</li>
               </ul>
             </div>
             <div class="edu-node" aria-hidden="true"></div>
-            <div class="edu-year">2021 — 2025</div>
+            <div class="edu-year">2021 &mdash; 2025<span>DGPA 8.94 / 10</span></div>
           </div>
+        </div>
 
+        <div class="awards">
+          <div class="award">
+            <div class="award-rank">AIR 764</div>
+            <p>GATE 2025, Data Science &amp; AI</p>
+          </div>
+          <div class="award">
+            <div class="award-rank">AIR 1282</div>
+            <p>GATE 2025, Computer Science</p>
+          </div>
+          <div class="award">
+            <div class="award-rank">Finalist</div>
+            <p>Smart India Hackathon 2022</p>
+          </div>
         </div>
       </section>
 
@@ -1163,59 +982,29 @@
 
         <div class="skills-row">
           <div class="skill-cell">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="" width="28" height="28" />
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="" width="28" height="28" />
             <h3>Languages</h3>
-            <p>C &middot; C++ &middot; Java<br/>SQL &middot; Python &middot; TypeScript</p>
+            <p>C++20 &middot; C &middot; Java<br/>SQL &middot; Python &middot; TypeScript</p>
           </div>
-
-          <div class="skill-cell">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="" width="28" height="28" />
-            <h3>Backend</h3>
-            <p>Spring Boot &middot; REST APIs<br/>Authentication<br/>Service Design</p>
-          </div>
-
-          <div class="skill-cell">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" width="28" height="28" />
-            <h3>Data &amp; Storage</h3>
-            <p>PostgreSQL &middot; MySQL<br/>MongoDB &middot; Redis<br/>WAL &middot; LSM Trees</p>
-          </div>
-
           <div class="skill-cell">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="" width="28" height="28" />
             <h3>Systems</h3>
-            <p>POSIX &middot; TCP/IP<br/>Concurrency &middot; IPC<br/>File Locking &middot; Raft</p>
+            <p>POSIX &middot; TCP/IP &middot; Event loops<br/>Concurrency &middot; IPC<br/>Sanitizers &middot; Profiling</p>
           </div>
-
+          <div class="skill-cell">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" width="28" height="28" />
+            <h3>Storage</h3>
+            <p>B+ trees &middot; Pagers<br/>Replication &middot; Checksums<br/>PostgreSQL &middot; Redis &middot; SQLite</p>
+          </div>
+          <div class="skill-cell">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="" width="28" height="28" />
+            <h3>Backend</h3>
+            <p>Spring Boot &middot; REST APIs<br/>Auth (JWT, Argon2id)<br/>Locking &middot; Idempotency</p>
+          </div>
           <div class="skill-cell">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="" width="28" height="28" />
             <h3>Infrastructure</h3>
-            <p>Linux &middot; Docker<br/>Kubernetes &middot; Jenkins<br/>Ansible &middot; CI/CD</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ======================= ENGINEERING FOCUS ======================= -->
-      <section id="focus" class="section reveal">
-        <div class="section-head">
-          <h2>Engineering Focus</h2>
-          <div class="rule" aria-hidden="true"></div>
-        </div>
-        <div class="focus-grid">
-          <div class="focus-cell">
-            <h3>Backend Engineering</h3>
-            <p>Spring Boot &middot; REST APIs &middot; Authentication &middot; Service Design &middot; SQL</p>
-          </div>
-          <div class="focus-cell">
-            <h3>Distributed Systems</h3>
-            <p>Raft &middot; Consistency &middot; Failure Handling &middot; TCP/IP &middot; Concurrency</p>
-          </div>
-          <div class="focus-cell">
-            <h3>Storage Systems</h3>
-            <p>Write-Ahead Logging &middot; LSM Trees &middot; Persistence &middot; Redis</p>
-          </div>
-          <div class="focus-cell">
-            <h3>Systems &amp; Infrastructure</h3>
-            <p>POSIX &middot; IPC &middot; Docker &middot; Kubernetes &middot; CI/CD &middot; Linux</p>
+            <p>Docker &middot; Kubernetes<br/>CMake &middot; Maven &middot; CI/CD<br/>Jenkins &middot; Ansible</p>
           </div>
         </div>
       </section>
@@ -1225,16 +1014,241 @@
         <div class="section-head">
           <h2>Projects</h2>
           <div class="rule" aria-hidden="true"></div>
+          <p class="sub">Each one built from the socket or the page up, with tests that try to break it.</p>
         </div>
 
-        <!-- ---------- Featured ---------- -->
         <div class="projects-featured">
 
-          <article class="project-featured">
+          <!-- ---------- Feed handler ---------- -->
+          <article class="project-featured" id="p-feed">
             <div class="pf-panel">
-              <div class="pf-panel-head">mini-redis</div>
+              <div class="pf-panel-head"><span class="dots"><i></i><i></i><i></i></span>market-data-feed-handler<span class="lang">C++20</span></div>
+              <div class="pf-diagram">
+                <svg viewBox="0 0 420 118" role="img" aria-label="A numbered event stream with lost events recovered by retransmission">
+                  <text class="d-tm" x="0" y="12">exchange &rarr; lossy link</text>
+                  <g transform="translate(0,20)">
+                    <rect class="d-box" x="0"   y="0" width="34" height="24" rx="3"/><text class="d-t" x="17"  y="16" text-anchor="middle">41</text>
+                    <rect class="d-box" x="40"  y="0" width="34" height="24" rx="3"/><text class="d-t" x="57"  y="16" text-anchor="middle">42</text>
+                    <rect class="d-lost" x="80" y="0" width="34" height="24" rx="3"/><text class="d-tacc" x="97" y="16" text-anchor="middle">43</text>
+                    <rect class="d-box" x="120" y="0" width="34" height="24" rx="3"/><text class="d-t" x="137" y="16" text-anchor="middle">45</text>
+                    <rect class="d-box" x="160" y="0" width="34" height="24" rx="3"/><text class="d-t" x="177" y="16" text-anchor="middle">44</text>
+                    <rect class="d-box" x="200" y="0" width="34" height="24" rx="3"/><text class="d-t" x="217" y="16" text-anchor="middle">44</text>
+                    <rect class="d-lost" x="240" y="0" width="34" height="24" rx="3"/><text class="d-tacc" x="257" y="16" text-anchor="middle">46</text>
+                    <rect class="d-box" x="280" y="0" width="34" height="24" rx="3"/><text class="d-t" x="297" y="16" text-anchor="middle">47</text>
+                    <text class="d-tm" x="97"  y="38" text-anchor="middle">lost</text>
+                    <text class="d-tm" x="137" y="38" text-anchor="middle">early</text>
+                    <text class="d-tm" x="217" y="38" text-anchor="middle">dup</text>
+                    <text class="d-tm" x="257" y="38" text-anchor="middle">lost</text>
+                    <path class="d-dash" d="M97 44 C97 58, 97 58, 97 66"/>
+                    <path class="d-dash" d="M257 44 C257 58, 257 58, 257 66"/>
+                  </g>
+                  <text class="d-tm" x="0" y="82">handler &rarr; book</text>
+                  <g transform="translate(0,88)">
+                    <rect class="d-box" x="0"   y="0" width="34" height="24" rx="3"/><text class="d-t" x="17"  y="16" text-anchor="middle">41</text>
+                    <rect class="d-box" x="40"  y="0" width="34" height="24" rx="3"/><text class="d-t" x="57"  y="16" text-anchor="middle">42</text>
+                    <rect class="d-acc" x="80"  y="0" width="34" height="24" rx="3"/><text class="d-ta" x="97"  y="16" text-anchor="middle">43</text>
+                    <rect class="d-box" x="120" y="0" width="34" height="24" rx="3"/><text class="d-t" x="137" y="16" text-anchor="middle">44</text>
+                    <rect class="d-box" x="160" y="0" width="34" height="24" rx="3"/><text class="d-t" x="177" y="16" text-anchor="middle">45</text>
+                    <rect class="d-acc" x="200" y="0" width="34" height="24" rx="3"/><text class="d-ta" x="217" y="16" text-anchor="middle">46</text>
+                    <rect class="d-box" x="240" y="0" width="34" height="24" rx="3"/><text class="d-t" x="257" y="16" text-anchor="middle">47</text>
+                  </g>
+                  <g transform="translate(330,20)">
+                    <rect class="d-soft" x="0" y="0" width="90" height="92" rx="5"/>
+                    <text class="d-tacc" x="45" y="18" text-anchor="middle">order book</text>
+                    <text class="d-tm" x="12" y="38">ask 10,001</text>
+                    <text class="d-tm" x="12" y="52">ask 10,003</text>
+                    <line class="d-aline" x1="10" y1="60" x2="80" y2="60"/>
+                    <text class="d-tm" x="12" y="73">bid 9,999</text>
+                    <text class="d-tm" x="12" y="86">bid 9,996</text>
+                  </g>
+                </svg>
+                <p class="cap">gaps retransmitted, early events buffered, duplicates dropped</p>
+              </div>
               <dl class="pf-specs">
-                <div><dt>Language</dt><dd>C++17</dd></div>
+                <div><dt>Throughput</dt><dd>49 ns / event clean &middot; 101 ns at 20% loss</dd></div>
+                <div><dt>Tail</dt><dd>p99 680 ns per arrival at 5% loss</dd></div>
+                <div><dt>Recovery</dt><dd>reorder window &rarr; retransmit &rarr; snapshot</dd></div>
+                <div><dt>Clocks</dt><dd>Lamport timestamps across handler instances</dd></div>
+                <div><dt>Tests</dt><dd>110 GoogleTest &middot; 16 planted mutants caught</dd></div>
+                <div><dt>Stats</dt><dd>10 seeds, 95% CIs, paired t-tests</dd></div>
+              </dl>
+            </div>
+            <div class="pf-info">
+              <p class="pf-kicker">Distributed Computing &middot; HFT series</p>
+              <h3>A market data feed handler that never shows a wrong book</h3>
+              <div class="pf-metric"><b>20.4M</b><span>events per second through the handler, with the book exact at every loss rate tried, up to 50%</span></div>
+              <ul class="project-points">
+                <li>Rebuilds an exchange&rsquo;s order book from a stream that loses, duplicates
+                    and reorders events. Every gap is detected; a late event is told apart from a
+                    lost one before anything is re-requested.</li>
+                <li>Lost events come back by retransmission, or by a full snapshot once they fall
+                    out of the exchange&rsquo;s history &mdash; measured to be cheaper beyond ~120
+                    events.</li>
+                <li>Correctness is checked, not argued: after every arrival, in thousands of
+                    randomly damaged seeded streams, the handler&rsquo;s book is fingerprinted
+                    against the exchange&rsquo;s.</li>
+              </ul>
+              <p class="pf-tech">C++20 &middot; CMake &middot; GoogleTest &middot; ASan/UBSan &middot; gcov &middot; Doxygen</p>
+              <a class="project-link" href="https://github.com/Rohitangshu2026/market-data-feed-handler" target="_blank" rel="noopener noreferrer">View on GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <!-- ---------- Object store ---------- -->
+          <article class="project-featured" id="p-store">
+            <div class="pf-panel">
+              <div class="pf-panel-head"><span class="dots"><i></i><i></i><i></i></span>mini-distributed-object-store<span class="lang">Java 21</span></div>
+              <div class="pf-diagram">
+                <svg viewBox="0 0 420 132" role="img" aria-label="A controller placing two copies of each chunk across four workers; one worker is dead and its chunks are repaired elsewhere">
+                  <rect class="d-soft" x="150" y="0" width="120" height="30" rx="5"/>
+                  <text class="d-tacc" x="210" y="14" text-anchor="middle">controller</text>
+                  <text class="d-tm" x="210" y="25" text-anchor="middle">metadata &middot; repair</text>
+                  <path class="d-line" d="M210 30 V44 H52 V58 M210 44 H157 V58 M210 44 H263 V58 M210 44 H368 V58"/>
+                  <g transform="translate(6,58)">
+                    <rect class="d-box" x="0" y="0" width="92" height="70" rx="5"/>
+                    <text class="d-t" x="46" y="15" text-anchor="middle">worker1</text>
+                    <rect class="d-acc" x="10" y="26" width="22" height="16" rx="2"/><text class="d-ta" x="21" y="37" text-anchor="middle">c0</text>
+                    <rect class="d-acc" x="35" y="26" width="22" height="16" rx="2"/><text class="d-ta" x="46" y="37" text-anchor="middle">c2</text>
+                    <rect class="d-soft" x="60" y="26" width="22" height="16" rx="2"/><text class="d-tacc" x="71" y="37" text-anchor="middle">c1</text>
+                    <text class="d-tm" x="46" y="60" text-anchor="middle">alive</text>
+                  </g>
+                  <g transform="translate(111,58)">
+                    <rect class="d-lost" x="0" y="0" width="92" height="70" rx="5"/>
+                    <text class="d-tacc" x="46" y="15" text-anchor="middle">worker2</text>
+                    <rect class="d-lost" x="10" y="26" width="22" height="16" rx="2"/><text class="d-tacc" x="21" y="37" text-anchor="middle">c1</text>
+                    <rect class="d-lost" x="35" y="26" width="22" height="16" rx="2"/><text class="d-tacc" x="46" y="37" text-anchor="middle">c3</text>
+                    <text class="d-tacc" x="46" y="60" text-anchor="middle">DEAD &gt; 15 s</text>
+                  </g>
+                  <g transform="translate(216,58)">
+                    <rect class="d-box" x="0" y="0" width="92" height="70" rx="5"/>
+                    <text class="d-t" x="46" y="15" text-anchor="middle">worker3</text>
+                    <rect class="d-acc" x="10" y="26" width="22" height="16" rx="2"/><text class="d-ta" x="21" y="37" text-anchor="middle">c0</text>
+                    <rect class="d-acc" x="35" y="26" width="22" height="16" rx="2"/><text class="d-ta" x="46" y="37" text-anchor="middle">c1</text>
+                    <rect class="d-soft" x="60" y="26" width="22" height="16" rx="2"/><text class="d-tacc" x="71" y="37" text-anchor="middle">c3</text>
+                    <text class="d-tm" x="46" y="60" text-anchor="middle">alive</text>
+                  </g>
+                  <g transform="translate(321,58)">
+                    <rect class="d-box" x="0" y="0" width="92" height="70" rx="5"/>
+                    <text class="d-t" x="46" y="15" text-anchor="middle">worker4</text>
+                    <rect class="d-acc" x="10" y="26" width="22" height="16" rx="2"/><text class="d-ta" x="21" y="37" text-anchor="middle">c2</text>
+                    <rect class="d-acc" x="35" y="26" width="22" height="16" rx="2"/><text class="d-ta" x="46" y="37" text-anchor="middle">c3</text>
+                    <text class="d-tm" x="46" y="60" text-anchor="middle">alive</text>
+                  </g>
+                </svg>
+                <p class="cap">worker2 dies; its copies of c1 and c3 are rebuilt on the survivors</p>
+              </div>
+              <dl class="pf-specs">
+                <div><dt>Topology</dt><dd>1 controller + 4 workers &middot; Docker Compose</dd></div>
+                <div><dt>Chunks</dt><dd>1 MB &middot; 2 copies on 2 different workers</dd></div>
+                <div><dt>Failure</dt><dd>heartbeats every 3 s &middot; SUSPECT 9 s &middot; DEAD 15 s</dd></div>
+                <div><dt>Integrity</dt><dd>SHA-256 per chunk and object &middot; scrub every 5 min</dd></div>
+                <div><dt>Metadata</dt><dd>SQLite &middot; intent logged before every delete</dd></div>
+                <div><dt>Tests</dt><dd>~270 unit, property &amp; integration &middot; Error Prone</dd></div>
+              </dl>
+            </div>
+            <div class="pf-info">
+              <p class="pf-kicker">Cloud Computing &middot; Infrastructure project</p>
+              <h3>A distributed object store that outlives its workers</h3>
+              <div class="pf-metric"><b>0</b><span>corrupted bytes ever served &mdash; every chunk is re-hashed on read, on scrub, and by the controller before it leaves</span></div>
+              <ul class="project-points">
+                <li>Splits any object into 1 MB chunks and stores two verified copies of each on
+                    different workers; a <code>201</code> means every copy is on disk.</li>
+                <li>When a worker stops heartbeating, downloads keep working from the surviving
+                    copy and repair restores two copies. A returning worker is reconciled so every
+                    chunk ends with exactly two.</li>
+                <li>A corrupt copy is quarantined, never deleted on the spot, and rewritten from a
+                    good one. No copy is removed while it might be one of the last two good ones.</li>
+              </ul>
+              <p class="pf-tech">Java 21 &middot; Spring Boot &middot; SQLite &middot; Docker Compose &middot; REST &middot; CLI &middot; Web UI</p>
+              <a class="project-link" href="https://github.com/Rohitangshu2026/mini-distributed-object-store" target="_blank" rel="noopener noreferrer">View on GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <!-- ---------- mini-sql ---------- -->
+          <article class="project-featured" id="p-sql">
+            <div class="pf-panel">
+              <div class="pf-panel-head"><span class="dots"><i></i><i></i><i></i></span>mini-sql<span class="lang">C11</span></div>
+              <div class="pf-diagram">
+                <svg viewBox="0 0 420 120" role="img" aria-label="A B+ tree with an internal root routing to sorted leaf pages linked by sibling pointers">
+                  <rect class="d-soft" x="150" y="0" width="120" height="28" rx="4"/>
+                  <text class="d-tacc" x="210" y="12" text-anchor="middle">internal page</text>
+                  <text class="d-tm" x="210" y="23" text-anchor="middle">&lt;100 | &lt;200 | &ge;200</text>
+                  <path class="d-line" d="M175 28 L60 62 M210 28 L210 62 M245 28 L360 62"/>
+                  <g transform="translate(5,62)">
+                    <rect class="d-box" x="0" y="0" width="110" height="34" rx="4"/>
+                    <text class="d-t" x="55" y="14" text-anchor="middle">leaf &middot; 4 KiB</text>
+                    <text class="d-tm" x="55" y="27" text-anchor="middle">1 2 3 &hellip; 99</text>
+                  </g>
+                  <g transform="translate(155,62)">
+                    <rect class="d-acc" x="0" y="0" width="110" height="34" rx="4"/>
+                    <text class="d-ta" x="55" y="14" text-anchor="middle">leaf &middot; 4 KiB</text>
+                    <text class="d-ta" x="55" y="27" text-anchor="middle" style="font-weight:400">100 &hellip; 199</text>
+                  </g>
+                  <g transform="translate(305,62)">
+                    <rect class="d-box" x="0" y="0" width="110" height="34" rx="4"/>
+                    <text class="d-t" x="55" y="14" text-anchor="middle">leaf &middot; 4 KiB</text>
+                    <text class="d-tm" x="55" y="27" text-anchor="middle">200 &hellip; 287</text>
+                  </g>
+                  <path class="d-aline" d="M115 79 H155 M265 79 H305" marker-end="url(#arr)"/>
+                  <defs><marker id="arr" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="var(--accent)"/></marker></defs>
+                  <text class="d-tm" x="210" y="114" text-anchor="middle">SEARCH users USING PRIMARY KEY (id &gt;= 100 AND id &lt;= 199)</text>
+                </svg>
+                <p class="cap">a range scan reads only the leaves it needs, then follows sibling pointers</p>
+              </div>
+              <dl class="pf-specs">
+                <div><dt>Storage</dt><dd>persistent B+ tree &middot; 4 KiB pages &middot; pager cache</dd></div>
+                <div><dt>Tree</dt><dd>cascading splits &middot; borrow / merge on delete</dd></div>
+                <div><dt>Front end</dt><dd>tokenizer &middot; recursive-descent parser &middot; binder</dd></div>
+                <div><dt>Planner</dt><dd>point lookup &amp; range scan from <code>WHERE</code> &middot; <code>EXPLAIN</code></dd></div>
+                <div><dt>File</dt><dd>versioned header &middot; free list &middot; catalog table</dd></div>
+                <div><dt>Tests</dt><dd>34 CTest cases + B+ tree invariant checker</dd></div>
+              </dl>
+            </div>
+            <div class="pf-info">
+              <p class="pf-kicker">Database internals</p>
+              <h3>mini-sql &mdash; a SQLite-style engine with a real B+ tree</h3>
+              <div class="pf-metric"><b>3 rows</b><span>read for a 3-row range query on a 1,000-row table &mdash; the planner turns the <code>WHERE</code> into a primary-key range</span></div>
+              <ul class="project-points">
+                <li>Built in C one layer at a time: REPL &rarr; parser &rarr; binder &rarr;
+                    planner &rarr; cursor &rarr; B+ tree &rarr; pager &rarr; file. No third-party
+                    libraries.</li>
+                <li>Schema-driven from the first commit: row layouts are computed at runtime from
+                    <code>CREATE TABLE</code>, so any number of tables live in one file behind a
+                    catalog that is itself a table.</li>
+                <li>Leaves split and cascade to a new root; deletes borrow, merge and collapse the
+                    root so nodes stay half full, and freed pages are reused before the file grows.</li>
+              </ul>
+              <p class="pf-tech">C11 &middot; CMake &middot; CTest &middot; B+ tree &middot; Query planning</p>
+              <a class="project-link" href="https://github.com/Rohitangshu2026/mini-sql" target="_blank" rel="noopener noreferrer">View on GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <!-- ---------- mini-redis ---------- -->
+          <article class="project-featured" id="p-redis">
+            <div class="pf-panel">
+              <div class="pf-panel-head"><span class="dots"><i></i><i></i><i></i></span>mini-redis<span class="lang">C++17</span></div>
+              <div class="pf-diagram">
+                <svg viewBox="0 0 420 116" role="img" aria-label="Many clients served by one poll-based event loop over a hash table and sorted set">
+                  <g>
+                    <rect class="d-box" x="0" y="4"  width="70" height="22" rx="3"/><text class="d-t" x="35" y="19" text-anchor="middle">client</text>
+                    <rect class="d-box" x="0" y="34" width="70" height="22" rx="3"/><text class="d-t" x="35" y="49" text-anchor="middle">client</text>
+                    <rect class="d-box" x="0" y="64" width="70" height="22" rx="3"/><text class="d-t" x="35" y="79" text-anchor="middle">client</text>
+                    <text class="d-tm" x="35" y="104" text-anchor="middle">pipelined</text>
+                  </g>
+                  <path class="d-line" d="M70 15 L150 45 M70 45 L150 45 M70 75 L150 45"/>
+                  <circle class="d-soft" cx="190" cy="45" r="40"/>
+                  <text class="d-tacc" x="190" y="42" text-anchor="middle">poll()</text>
+                  <text class="d-tm" x="190" y="55" text-anchor="middle">event loop</text>
+                  <path class="d-aline" d="M230 30 L290 20 M230 60 L290 74"/>
+                  <rect class="d-box" x="290" y="6" width="130" height="28" rx="3"/>
+                  <text class="d-t" x="355" y="19" text-anchor="middle">hash table</text>
+                  <text class="d-tm" x="355" y="30" text-anchor="middle">incremental rehash</text>
+                  <rect class="d-box" x="290" y="60" width="130" height="28" rx="3"/>
+                  <text class="d-t" x="355" y="73" text-anchor="middle">sorted set</text>
+                  <text class="d-tm" x="355" y="84" text-anchor="middle">AVL tree + hash map</text>
+                  <text class="d-tm" x="190" y="104" text-anchor="middle">length-prefixed binary protocol</text>
+                </svg>
+              </div>
+              <dl class="pf-specs">
                 <div><dt>Concurrency</dt><dd>single-threaded <code>poll()</code> event loop</dd></div>
                 <div><dt>Storage</dt><dd>intrusive hash table, incremental rehash</dd></div>
                 <div><dt>Tests</dt><dd>44 &middot; Catch2 + CTest</dd></div>
@@ -1243,219 +1257,198 @@
               </dl>
             </div>
             <div class="pf-info">
-              <p class="pf-eyebrow">Featured Project</p>
-              <h3>Redis-Style In-Memory KV Store</h3>
-              <div class="pf-body">
-                <ul class="project-points">
-                  <li>Built from scratch &mdash; the socket layer, binary wire protocol, response
-                      serializer and storage engine are all hand-written rather than assembled
-                      from libraries.</li>
-                  <li>Serves many concurrent connections from one <code>poll()</code> event loop
-                      with length-prefixed framing and request pipelining.</li>
-                  <li>The hash table rehashes incrementally so a growing keyspace never spikes
-                      latency; an AVL-tree-and-hash-map sorted set gives <code>O(log n)</code>
-                      range and rank queries.</li>
-                </ul>
-              </div>
-              <p class="pf-tech">C++17 &middot; TCP &middot; Event Loop &middot; CMake &middot; Catch2</p>
-              <a class="project-link" href="https://github.com/Rohitangshu2026/mini-redis" target="_blank" rel="noopener noreferrer">
-                View on GitHub <span class="arrow" aria-hidden="true">&rarr;</span>
-              </a>
+              <p class="pf-kicker">Networking &amp; data structures</p>
+              <h3>Redis-style in-memory key-value store</h3>
+              <div class="pf-metric"><b>O(log n)</b><span>range and rank queries on sorted sets, with no latency spike while the keyspace grows</span></div>
+              <ul class="project-points">
+                <li>The socket layer, binary wire protocol, serializer and storage engine are
+                    hand-written rather than assembled from libraries.</li>
+                <li>One <code>poll()</code> event loop serves many concurrent connections with
+                    length-prefixed framing and request pipelining.</li>
+                <li>The hash table rehashes incrementally, moving a few buckets per operation, so
+                    no single request pays for a resize.</li>
+              </ul>
+              <p class="pf-tech">C++17 &middot; TCP &middot; Event loop &middot; CMake &middot; Catch2</p>
+              <a class="project-link" href="https://github.com/Rohitangshu2026/mini-redis" target="_blank" rel="noopener noreferrer">View on GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
 
-          <article class="project-featured">
+          <!-- ---------- Evently ---------- -->
+          <article class="project-featured" id="p-evently">
             <div class="pf-panel">
-              <div class="pf-panel-head">evently</div>
+              <div class="pf-panel-head"><span class="dots"><i></i><i></i><i></i></span>evently<span class="lang">Java &middot; TS</span></div>
+              <div class="pf-diagram">
+                <svg viewBox="0 0 420 104" role="img" aria-label="200 concurrent buyers serialized on a locked tier row; 50 tickets sold and 150 rejected">
+                  <g id="buyers">
+                    <circle class="d-box" cx="10" cy="14" r="5"/><circle class="d-box" cx="24" cy="14" r="5"/><circle class="d-box" cx="38" cy="14" r="5"/><circle class="d-box" cx="52" cy="14" r="5"/><circle class="d-box" cx="66" cy="14" r="5"/>
+                    <circle class="d-box" cx="10" cy="30" r="5"/><circle class="d-box" cx="24" cy="30" r="5"/><circle class="d-box" cx="38" cy="30" r="5"/><circle class="d-box" cx="52" cy="30" r="5"/><circle class="d-box" cx="66" cy="30" r="5"/>
+                    <circle class="d-box" cx="10" cy="46" r="5"/><circle class="d-box" cx="24" cy="46" r="5"/><circle class="d-box" cx="38" cy="46" r="5"/><circle class="d-box" cx="52" cy="46" r="5"/><circle class="d-box" cx="66" cy="46" r="5"/>
+                    <circle class="d-box" cx="10" cy="62" r="5"/><circle class="d-box" cx="24" cy="62" r="5"/><circle class="d-box" cx="38" cy="62" r="5"/><circle class="d-box" cx="52" cy="62" r="5"/><circle class="d-box" cx="66" cy="62" r="5"/>
+                  </g>
+                  <text class="d-tm" x="38" y="86" text-anchor="middle">200 buyers</text>
+                  <path class="d-line" d="M76 38 H140"/>
+                  <rect class="d-soft" x="140" y="16" width="130" height="44" rx="4"/>
+                  <text class="d-tacc" x="205" y="34" text-anchor="middle">SELECT &hellip; FOR UPDATE</text>
+                  <text class="d-tm" x="205" y="48" text-anchor="middle">tier row &middot; capacity 50</text>
+                  <path class="d-aline" d="M270 30 H320"/>
+                  <path class="d-dash" d="M270 48 H320"/>
+                  <rect class="d-acc" x="320" y="16" width="100" height="20" rx="3"/><text class="d-ta" x="370" y="30" text-anchor="middle">50 sold</text>
+                  <rect class="d-lost" x="320" y="40" width="100" height="20" rx="3"/><text class="d-tacc" x="370" y="54" text-anchor="middle">150 rejected</text>
+                  <text class="d-tm" x="205" y="86" text-anchor="middle">p95 412 ms under full contention (k6)</text>
+                </svg>
+              </div>
               <dl class="pf-specs">
                 <div><dt>Stack</dt><dd>Spring Boot &middot; PostgreSQL 16 &middot; React</dd></div>
-                <div><dt>Auth</dt><dd>Ed25519 JWT &middot; Argon2id</dd></div>
-                <div><dt>Locking</dt><dd><code>SELECT &hellip; FOR UPDATE</code> per tier</dd></div>
-                <div><dt>Load test</dt><dd>200 buyers &rarr; exactly 50 sales, 150 rejected</dd></div>
-                <div><dt>Latency</dt><dd>p95 412 ms under full contention</dd></div>
+                <div><dt>Auth</dt><dd>Ed25519 JWT &middot; rotating refresh &middot; Argon2id</dd></div>
+                <div><dt>Retries</dt><dd><code>Idempotency-Key</code> maps a retry to its ticket</dd></div>
                 <div><dt>Tests</dt><dd>16 integration &middot; real PostgreSQL</dd></div>
               </dl>
             </div>
             <div class="pf-info">
-              <p class="pf-eyebrow">Featured Project</p>
-              <h3>Evently &mdash; Event Ticketing Platform</h3>
-              <div class="pf-body">
-                <ul class="project-points">
-                  <li>Full-stack ticketing platform: organizers create tiered events, attendees
-                      buy tickets, and staff validate entry by QR code at the door.</li>
-                  <li>The purchase path locks the tier row before the capacity check, so
-                      concurrent buyers serialize per tier while different tiers sell in
-                      parallel. A committed k6 run of 200 concurrent buyers against 50 seats
-                      settles at exactly 50 sales and 150 clean rejections.</li>
-                  <li>An <code>Idempotency-Key</code> header maps a retry back to the original
-                      ticket, so a client that times out and retries can never buy twice.</li>
-                  <li>Authentication built from scratch &mdash; Ed25519-signed access tokens,
-                      rotating refresh tokens with reuse detection, Argon2id hashing, and per-IP
-                      rate limiting.</li>
-                </ul>
-              </div>
+              <p class="pf-kicker">Backend &middot; Concurrency</p>
+              <h3>Evently &mdash; event ticketing that can&rsquo;t oversell</h3>
+              <div class="pf-metric"><b>50 / 50</b><span>seats sold to 200 concurrent buyers, with 150 clean rejections and no double sales</span></div>
+              <ul class="project-points">
+                <li>Organizers create tiered events, attendees buy tickets, and staff validate
+                    entry by QR code at the door.</li>
+                <li>The purchase path locks the tier row before the capacity check, so buyers
+                    serialize per tier while different tiers sell in parallel.</li>
+                <li>Authentication built from scratch: Ed25519-signed access tokens, rotating
+                    refresh tokens with reuse detection, and per-IP rate limiting.</li>
+              </ul>
               <p class="pf-tech">Java &middot; Spring Boot &middot; PostgreSQL &middot; React &middot; TypeScript &middot; Flyway &middot; k6</p>
-              <a class="project-link" href="https://github.com/Rohitangshu2026/evently" target="_blank" rel="noopener noreferrer">
-                View on GitHub <span class="arrow" aria-hidden="true">&rarr;</span>
-              </a>
+              <a class="project-link" href="https://github.com/Rohitangshu2026/evently" target="_blank" rel="noopener noreferrer">View on GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
 
-          <article class="project-featured">
+          <!-- ---------- DPipe ---------- -->
+          <article class="project-featured" id="p-dpipe">
             <div class="pf-panel">
-              <div class="pf-panel-head">data-pipeline-framework</div>
+              <div class="pf-panel-head"><span class="dots"><i></i><i></i><i></i></span>data-pipeline-framework<span class="lang">Java</span></div>
+              <div class="pf-diagram">
+                <svg viewBox="0 0 420 100" role="img" aria-label="An XML pipeline validated and compiled into a DAG, executed in topological order">
+                  <rect class="d-box" x="0" y="34" width="62" height="28" rx="3"/><text class="d-t" x="31" y="52" text-anchor="middle">XML</text>
+                  <path class="d-line" d="M62 48 H86"/>
+                  <rect class="d-soft" x="86" y="22" width="84" height="52" rx="4"/>
+                  <text class="d-tacc" x="128" y="40" text-anchor="middle">validate</text>
+                  <text class="d-tm" x="128" y="53" text-anchor="middle">XSD &middot; semantic</text>
+                  <text class="d-tm" x="128" y="65" text-anchor="middle">cycle check</text>
+                  <path class="d-line" d="M170 48 H196"/>
+                  <circle class="d-acc" cx="212" cy="48" r="12"/><text class="d-ta" x="212" y="52" text-anchor="middle">A</text>
+                  <circle class="d-box" cx="278" cy="20" r="12"/><text class="d-t" x="278" y="24" text-anchor="middle">B</text>
+                  <circle class="d-box" cx="278" cy="76" r="12"/><text class="d-t" x="278" y="80" text-anchor="middle">C</text>
+                  <circle class="d-box" cx="344" cy="48" r="12"/><text class="d-t" x="344" y="52" text-anchor="middle">D</text>
+                  <circle class="d-box" cx="404" cy="48" r="12"/><text class="d-t" x="404" y="52" text-anchor="middle">E</text>
+                  <path class="d-aline" d="M223 42 L267 25 M223 54 L267 71 M289 25 L333 42 M289 71 L333 54 M356 48 H392"/>
+                </svg>
+                <p class="cap">stages run in dependency order (Kahn&rsquo;s algorithm)</p>
+              </div>
               <dl class="pf-specs">
-                <div><dt>Language</dt><dd>Java</dd></div>
                 <div><dt>Execution</dt><dd>DAG &middot; Kahn&rsquo;s topological sort</dd></div>
                 <div><dt>Validation</dt><dd>XSD &middot; semantic &middot; runtime cycle check</dd></div>
                 <div><dt>Failure</dt><dd>configurable retry &amp; failure policies</dd></div>
-                <div><dt>Tests</dt><dd>54 &middot; JUnit</dd></div>
-                <div><dt>Build</dt><dd>Maven</dd></div>
+                <div><dt>Tests</dt><dd>54 &middot; JUnit &middot; Maven</dd></div>
               </dl>
             </div>
             <div class="pf-info">
-              <p class="pf-eyebrow">Featured Project</p>
-              <h3>Data Pipeline Framework</h3>
-              <div class="pf-body">
-                <ul class="project-points">
-                  <li>Turns XML configuration into a validated model, converts it into a DAG, and
-                      runs it through a stage-based orchestration engine.</li>
-                  <li>Validates in three layers &mdash; XSD for structure, semantic checks for
-                      logic, and runtime cycle detection &mdash; so invalid dependencies and
-                      cyclic pipelines fail with a clear error instead of hanging.</li>
-                  <li>Executes stages in dependency order using Kahn&rsquo;s topological sort,
-                      with configurable retry and failure policies per action.</li>
-                </ul>
-              </div>
-              <p class="pf-tech">Java &middot; DAG Execution &middot; XML / XSD &middot; Maven &middot; JUnit</p>
-              <a class="project-link" href="https://github.com/Rohitangshu2026/data-pipeline-framework" target="_blank" rel="noopener noreferrer">
-                View on GitHub <span class="arrow" aria-hidden="true">&rarr;</span>
-              </a>
+              <p class="pf-kicker">Orchestration</p>
+              <h3>DPipe &mdash; data pipeline framework</h3>
+              <div class="pf-metric"><b>3 layers</b><span>of validation, so a bad dependency or a cycle fails with a clear error instead of hanging</span></div>
+              <ul class="project-points">
+                <li>Turns XML configuration into a validated model, compiles it into a DAG, and runs
+                    it through a stage-based orchestration engine.</li>
+                <li>Executes stages in dependency order with configurable retry and failure
+                    policies per action.</li>
+              </ul>
+              <p class="pf-tech">Java &middot; DAG execution &middot; XML / XSD &middot; Maven &middot; JUnit</p>
+              <a class="project-link" href="https://github.com/Rohitangshu2026/data-pipeline-framework" target="_blank" rel="noopener noreferrer">View on GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
-
-          <article class="project-featured">
-            <div class="pf-panel">
-              <div class="pf-panel-head">mini-sql</div>
-              <dl class="pf-specs">
-                <div><dt>Language</dt><dd>C</dd></div>
-                <div><dt>Model</dt><dd>schema-driven rows, computed at runtime</dd></div>
-                <div><dt>Storage</dt><dd>4 KiB pages + pager cache</dd></div>
-                <div><dt>Persistence</dt><dd>flushed to a backing database file</dd></div>
-                <div><dt>Tests</dt><dd>black-box suite via CTest</dd></div>
-                <div><dt>Build</dt><dd>CMake</dd></div>
-              </dl>
-            </div>
-            <div class="pf-info">
-              <p class="pf-eyebrow">Featured Project</p>
-              <h3>mini-sql &mdash; SQLite-Style Engine</h3>
-              <div class="pf-body">
-                <ul class="project-points">
-                  <li>A database engine built one layer at a time in C: REPL &rarr; statement
-                      parser &rarr; executor &rarr; cursor &rarr; pager &rarr; disk.</li>
-                  <li>Row layout is computed at runtime from a schema rather than frozen into a
-                      compile-time struct &mdash; the decision that keeps <code>CREATE TABLE</code>
-                      and multiple tables reachable without a rewrite.</li>
-                  <li>Rows serialize into 4 KiB pages cached by a pager and flushed to a backing
-                      file, so data survives across runs. Reads and writes go through a cursor
-                      abstraction &mdash; the seam the B-tree slots into next.</li>
-                </ul>
-              </div>
-              <p class="pf-tech">C &middot; CMake &middot; CTest &middot; Systems Programming</p>
-              <a class="project-link" href="https://github.com/Rohitangshu2026/mini-sql" target="_blank" rel="noopener noreferrer">
-                View on GitHub <span class="arrow" aria-hidden="true">&rarr;</span>
-              </a>
-            </div>
-          </article>
-
         </div>
 
         <!-- ---------- Also built ---------- -->
+        <div class="also-head"><h3>Also built</h3></div>
         <div class="projects-compact">
-
           <article class="project-compact">
-            <h3>Concurrent Banking Backend</h3>
-            <p class="pc-desc">Multi-client banking server in C over raw POSIX sockets using a
-              fork-per-client model, with <code>fcntl</code> record-level locking to keep
-              transactions consistent under concurrent access. A Spring Boot gateway fronts it so
-              a browser can talk to the C server.</p>
-            <p class="pc-tech">C &middot; POSIX Sockets &middot; fcntl &middot; IPC &middot; Java &middot; Spring Boot &middot; React</p>
-            <a class="project-link" href="https://github.com/Rohitangshu2026/banking-management-system" target="_blank" rel="noopener noreferrer">
-              GitHub <span class="arrow" aria-hidden="true">&rarr;</span>
-            </a>
+            <h3>Concurrent banking backend</h3>
+            <p class="pc-desc">Multi-client banking server in C over raw POSIX sockets, fork per
+              client, with <code>fcntl</code> record-level locking to keep transactions consistent.
+              A Java gateway lets a browser talk to the C server.</p>
+            <div class="pc-foot">
+              <p class="pc-tech">C &middot; POSIX &middot; fcntl &middot; IPC &middot; Java &middot; React</p>
+              <a class="project-link" href="https://github.com/Rohitangshu2026/banking-management-system" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
           </article>
 
           <article class="project-compact">
             <h3>AI DevOps Copilot</h3>
-            <p class="pc-desc">Watches Kubernetes events such as <code>OOMKilled</code> and
-              <code>CrashLoopBackOff</code>, correlates them against logs, and proposes
-              remediation behind a deterministic layer of nine ordered safety gates. 40 pytest
-              modules including end-to-end and chaos tests.</p>
-            <p class="pc-tech">Python &middot; FastAPI &middot; Kubernetes &middot; Elasticsearch &middot; GitLab CI &middot; Ansible</p>
-            <a class="project-link" href="https://github.com/Rohitangshu2026/ai-devops-copilot" target="_blank" rel="noopener noreferrer">
-              GitHub <span class="arrow" aria-hidden="true">&rarr;</span>
-            </a>
+            <p class="pc-desc">Watches Kubernetes events like <code>OOMKilled</code> and
+              <code>CrashLoopBackOff</code>, correlates them with logs, and proposes fixes behind
+              nine ordered, deterministic safety gates.</p>
+            <div class="pc-foot">
+              <p class="pc-tech">Python &middot; FastAPI &middot; Kubernetes &middot; Elasticsearch</p>
+              <a class="project-link" href="https://github.com/Rohitangshu2026/ai-devops-copilot" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
           </article>
 
           <article class="project-compact">
-            <h3>NASA Log ETL Framework</h3>
-            <p class="pc-desc">Parses NASA HTTP server logs through four interchangeable execution
-              backends &mdash; MapReduce, Pig, Hive and MongoDB &mdash; behind one interface, with
-              a shared parser and MySQL reporting schema so engine comparison is a fair test.</p>
-            <p class="pc-tech">Java &middot; Hadoop &middot; MapReduce &middot; Pig &middot; Hive &middot; MongoDB &middot; MySQL</p>
-            <a class="project-link" href="https://github.com/Rohitangshu2026/NoSQL/tree/main/Project/etl-framework" target="_blank" rel="noopener noreferrer">
-              GitHub <span class="arrow" aria-hidden="true">&rarr;</span>
-            </a>
+            <h3>NASA log ETL framework</h3>
+            <p class="pc-desc">Parses NASA HTTP logs through four interchangeable backends &mdash;
+              MapReduce, Pig, Hive and MongoDB &mdash; behind one interface, so comparing engines
+              is a fair test.</p>
+            <div class="pc-foot">
+              <p class="pc-tech">Java &middot; Hadoop &middot; Pig &middot; Hive &middot; MongoDB</p>
+              <a class="project-link" href="https://github.com/Rohitangshu2026/NoSQL/tree/main/Project/etl-framework" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
           </article>
 
           <article class="project-compact">
-            <h3>Academic ERP &mdash; Outreach Module</h3>
-            <p class="pc-desc">Spring Boot backend for registering outreach organizations and
-              managing HR representatives, with OAuth2 and JWT authentication over a layered
-              controller / service / repository structure, and an OpenAPI-documented surface.</p>
-            <p class="pc-tech">Java &middot; Spring Boot &middot; Spring Security &middot; OAuth2 &middot; MySQL &middot; TypeScript</p>
-            <a class="project-link" href="https://github.com/Rohitangshu2026/academic-erp-outreach-management" target="_blank" rel="noopener noreferrer">
-              GitHub <span class="arrow" aria-hidden="true">&rarr;</span>
-            </a>
+            <h3>End-to-end CI/CD pipeline</h3>
+            <p class="pc-desc">GitHub webhooks drive build, test, package, containerize and deploy
+              through Jenkins, gated by a 17-test JUnit suite so a failing test stops the release.</p>
+            <div class="pc-foot">
+              <p class="pc-tech">Jenkins &middot; Docker &middot; Ansible &middot; Maven</p>
+              <a class="project-link" href="https://github.com/Rohitangshu2026/scientific-calculator-ci-cd" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
           </article>
 
           <article class="project-compact">
-            <h3>End-to-End CI/CD Pipeline</h3>
-            <p class="pc-desc">Automated pipeline triggered by GitHub webhooks running
-              build &rarr; test &rarr; package &rarr; containerize &rarr; deploy through Jenkins,
-              gated behind a 17-test JUnit suite so a failing test stops the release.</p>
-            <p class="pc-tech">Java &middot; Jenkins &middot; Docker &middot; Ansible &middot; Maven &middot; JUnit</p>
-            <a class="project-link" href="https://github.com/Rohitangshu2026/scientific-calculator-ci-cd" target="_blank" rel="noopener noreferrer">
-              GitHub <span class="arrow" aria-hidden="true">&rarr;</span>
-            </a>
+            <h3><code>grep</code> from scratch</h3>
+            <p class="pc-desc">Unix <code>grep</code> in C on POSIX system calls: streaming input,
+              regex matching, recursive traversal, and two I/O backends, <code>read</code> and
+              <code>mmap</code>.</p>
+            <div class="pc-foot">
+              <p class="pc-tech">C &middot; POSIX &middot; mmap</p>
+              <a class="project-link" href="https://github.com/Rohitangshu2026/grep-from-scratch" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
           </article>
 
           <article class="project-compact">
-            <h3>POSIX-Compliant <code>ls</code> Utility</h3>
-            <p class="pc-desc">Unix <code>ls</code> reimplemented in C against POSIX system calls
-              &mdash; directory traversal, metadata inspection, and option parsing for core flags,
-              using <code>lstat()</code> so symlinks are reported rather than followed.</p>
-            <p class="pc-tech">C &middot; POSIX &middot; Filesystem</p>
-            <a class="project-link" href="https://github.com/Rohitangshu2026/ls-from-scratch" target="_blank" rel="noopener noreferrer">
-              GitHub <span class="arrow" aria-hidden="true">&rarr;</span>
-            </a>
+            <h3><code>ls</code> from scratch</h3>
+            <p class="pc-desc">Unix <code>ls</code> in C: directory traversal, metadata
+              inspection and option parsing, using <code>lstat()</code> so symlinks are reported
+              rather than followed.</p>
+            <div class="pc-foot">
+              <p class="pc-tech">C &middot; POSIX &middot; Filesystem</p>
+              <a class="project-link" href="https://github.com/Rohitangshu2026/ls-from-scratch" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
           </article>
-
         </div>
       </section>
 
       <!-- ============================ CONTACT ============================ -->
       <section id="contact" class="section reveal">
         <div class="contact-inner">
-          <p class="contact-eyebrow">Contact</p>
-          <h2>Let's build reliable systems</h2>
+          <p class="seq">open to full-time roles &middot; 2027</p>
+          <h2>Let&rsquo;s build reliable systems</h2>
           <p>
-            I'm interested in software engineering opportunities across backend, distributed
-            systems, platform engineering, and infrastructure. The quickest way to reach me is email.
+            I&rsquo;m looking for software engineering roles in storage, databases, distributed
+            systems and backend infrastructure. Email is the quickest way to reach me.
           </p>
           <div class="contact-actions">
             <a class="btn btn-solid" href="mailto:rbose2002@gmail.com">rbose2002@gmail.com</a>
             <a class="btn" href="https://www.linkedin.com/in/rohitangshu-bose/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn" href="https://github.com/Rohitangshu2026" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </section>
@@ -1469,117 +1462,196 @@
           <a href="mailto:rbose2002@gmail.com">Email</a>
         </span>
       </footer>
-
     </div>
   </main>
 
   <script>
-    /* ---------- Theme (light / dark) ---------- */
+    /* ---------- Theme ---------- */
     function toggleTheme() {
       const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
       if (next === 'dark') document.body.dataset.theme = 'dark';
       else delete document.body.dataset.theme;
       try { localStorage.setItem('themePref', next); } catch (e) {}
+      window.dispatchEvent(new Event('themechange'));
     }
-
     (function initTheme() {
       try {
         const saved = localStorage.getItem('themePref');
         if (saved === 'dark') { document.body.dataset.theme = 'dark'; return; }
         if (saved === 'light') return;
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.body.dataset.theme = 'dark';
-        }
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.body.dataset.theme = 'dark';
       } catch (e) {}
     })();
 
     document.addEventListener('DOMContentLoaded', () => {
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* ---------- Hero name: letter-by-letter entrance ----------
-         Splits text nodes into per-letter spans while preserving the
-         accent <span> around "Bose". Skipped entirely for reduced motion —
-         the CSS fallback already lands on the final state.               */
+      /* ---------- Hero name: letter-by-letter ---------- */
       const heroName = document.querySelector('.hero h1');
       if (heroName && !prefersReduced) {
-        let i = 0;
-        const START = 0.30, STEP = 0.032;
+        let i = 0; const START = 0.30, STEP = 0.032;
         const split = (node) => {
           [...node.childNodes].forEach(child => {
             if (child.nodeType === Node.TEXT_NODE) {
               const frag = document.createDocumentFragment();
               for (const ch of child.textContent) {
-                const span = document.createElement('span');
-                span.className = 'letter';
-                span.textContent = ch;
-                span.style.animationDelay = (START + i * STEP).toFixed(3) + 's';
-                i++;
-                frag.appendChild(span);
+                const s = document.createElement('span');
+                s.className = 'letter'; s.textContent = ch;
+                s.style.animationDelay = (START + i++ * STEP).toFixed(3) + 's';
+                frag.appendChild(s);
               }
               child.replaceWith(frag);
-            } else if (child.nodeType === Node.ELEMENT_NODE) {
-              split(child);
-            }
+            } else if (child.nodeType === Node.ELEMENT_NODE) split(child);
           });
         };
         split(heroName);
       }
 
+      /* ---------- Hero stream: a sequenced feed, some events lost and recovered ----------
+         Each lane carries numbered events left to right. ~10% are "lost" (dashed); once a
+         lost event passes the recovery line it is "retransmitted" and flashes solid.       */
+      const cv = document.getElementById('stream');
+      const ctx = cv.getContext('2d');
+      let W = 0, H = 0, dpr = 1, lanes = [], colors = {}, running = true, last = 0;
+      const CW = 38, CH = 22, GAP = 8;
+
+      const readColors = () => {
+        const cs = getComputedStyle(document.body);
+        colors = {
+          box: cs.getPropertyValue('--border').trim(),
+          line: cs.getPropertyValue('--hairline').trim(),
+          text: cs.getPropertyValue('--muted').trim(),
+          acc: cs.getPropertyValue('--accent').trim(),
+          bg: cs.getPropertyValue('--surface').trim()
+        };
+      };
+
+      const mkCell = (L) => ({ n: L.next++, lost: Math.random() < 0.1, rec: 0 });
+
+      const build = () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = cv.clientWidth; H = cv.clientHeight;
+        cv.width = W * dpr; cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const rowH = CH + 34;
+        const count = Math.max(3, Math.floor((H - 40) / rowH));
+        const top = (H - count * rowH) / 2 + 14;
+        lanes = [];
+        for (let r = 0; r < count; r++) {
+          const L = { y: top + r * rowH, off: Math.random() * (CW + GAP),
+                      speed: 10 + Math.random() * 14,
+                      next: 1 + Math.floor(Math.random() * 9000), cells: [] };
+          const n = Math.ceil(W / (CW + GAP)) + 2;
+          for (let k = 0; k < n; k++) L.cells.push(mkCell(L));
+          lanes.push(L);
+        }
+      };
+
+      const roundRect = (x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+      };
+
+      /* Events flow right -> left, so each lane reads 1, 2, 3 ... like a log.
+         A lost event that crosses the recovery line (x < 40% width) is retransmitted. */
+      const draw = (dt) => {
+        ctx.clearRect(0, 0, W, H);
+        ctx.font = '500 10px "JetBrains Mono", ui-monospace, monospace';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        const recX = W * 0.40, step = CW + GAP;
+        for (const L of lanes) {
+          L.off += L.speed * dt;
+          while (L.off >= step) { L.off -= step; L.cells.shift(); L.cells.push(mkCell(L)); }
+          for (let k = 0; k < L.cells.length; k++) {
+            const c = L.cells[k];
+            const x = (k - 1) * step - L.off + step;
+            if (c.lost && !c.rec && x < recX) c.rec = 0.001;
+            if (c.rec > 0 && c.rec < 2) c.rec = Math.min(2, c.rec + dt * 1.2);
+            roundRect(x, L.y, CW, CH, 3);
+            if (c.lost && !c.rec) {
+              ctx.setLineDash([3, 3]); ctx.strokeStyle = colors.acc; ctx.lineWidth = 1; ctx.stroke();
+              ctx.setLineDash([]);
+              ctx.globalAlpha = .6; ctx.fillStyle = colors.acc;
+              ctx.fillText(c.n, x + CW / 2, L.y + CH / 2 + .5); ctx.globalAlpha = 1;
+            } else if (c.rec) {
+              const flash = Math.max(0, 1 - c.rec);              // bright, then settles
+              ctx.globalAlpha = .7 + flash * .3; ctx.fillStyle = colors.acc; ctx.fill(); ctx.globalAlpha = 1;
+              ctx.fillStyle = colors.bg; ctx.fillText(c.n, x + CW / 2, L.y + CH / 2 + .5);
+            } else {
+              ctx.fillStyle = colors.bg; ctx.fill();
+              ctx.strokeStyle = colors.box; ctx.lineWidth = 1; ctx.stroke();
+              ctx.fillStyle = colors.text; ctx.fillText(c.n, x + CW / 2, L.y + CH / 2 + .5);
+            }
+          }
+        }
+      };
+
+      const loop = (t) => {
+        if (!running) return;
+        const dt = last ? Math.min(.05, (t - last) / 1000) : 0;
+        last = t; draw(dt); requestAnimationFrame(loop);
+      };
+
+      readColors(); build();
+      if (prefersReduced) { draw(0); }
+      else {
+        requestAnimationFrame(loop);
+        const io = new IntersectionObserver(([e]) => {
+          const vis = e.isIntersecting && !document.hidden;
+          if (vis && !running) { running = true; last = 0; requestAnimationFrame(loop); }
+          else if (!vis) running = false;
+        });
+        io.observe(cv);
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) running = false;
+          else if (!running) { running = true; last = 0; requestAnimationFrame(loop); }
+        });
+      }
+      let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { build(); if (prefersReduced) draw(0); }, 150); });
+      window.addEventListener('themechange', () => { readColors(); if (prefersReduced) draw(0); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (prefersReduced) draw(0); });
+
       /* ---------- Scroll reveals ---------- */
       const reveals = document.querySelectorAll('.reveal');
-      if (prefersReduced || !('IntersectionObserver' in window)) {
-        reveals.forEach(r => r.classList.add('visible'));
-      } else {
-        const obs = new IntersectionObserver(entries => {
-          entries.forEach(e => {
-            if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-          });
-        }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
+      if (prefersReduced || !('IntersectionObserver' in window)) reveals.forEach(r => r.classList.add('visible'));
+      else {
+        const obs = new IntersectionObserver(entries => entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+        }), { threshold: 0, rootMargin: '0px 0px -60px 0px' });
         reveals.forEach(r => obs.observe(r));
       }
 
       /* ---------- Scroll progress ---------- */
       const bar = document.getElementById('scroll-progress');
       let ticking = false;
-      const update = () => {
+      const upd = () => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
         ticking = false;
       };
-      update();
-      window.addEventListener('scroll', () => {
-        if (!ticking) { ticking = true; requestAnimationFrame(update); }
-      }, { passive: true });
+      upd();
+      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
 
-      /* ---------- Active nav link ---------- */
+      /* ---------- Active nav ---------- */
       const navLinks = document.querySelectorAll('.nav-links a[data-section]');
-      const sections = ['about', 'education', 'skills', 'projects', 'contact']
-        .map(id => document.getElementById(id))
-        .filter(Boolean);
-
-      if ('IntersectionObserver' in window) {
-        const activeObs = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              navLinks.forEach(a => a.classList.toggle('is-active', a.dataset.section === entry.target.id));
-            }
-          });
-        }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-        sections.forEach(s => activeObs.observe(s));
-      }
+      const ids = [...navLinks].map(a => a.dataset.section);
+      const secs = ids.map(id => document.getElementById(id)).filter(Boolean);
+      const act = new IntersectionObserver(entries => entries.forEach(en => {
+        if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle('is-active', a.dataset.section === en.target.id));
+      }), { rootMargin: '-45% 0px -45% 0px' });
+      secs.forEach(s => act.observe(s));
 
       /* ---------- Anchor scroll with header offset ---------- */
-      document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', (e) => {
-          const href = a.getAttribute('href');
-          if (!href || href.length <= 1) return;
-          const target = document.querySelector(href);
-          if (!target) return;
-          e.preventDefault();
-          const top = target.getBoundingClientRect().top + window.scrollY - 64;
-          window.scrollTo({ top, behavior: prefersReduced ? 'auto' : 'smooth' });
-        });
-      });
+      document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if (!href || href.length <= 1) return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 64, behavior: prefersReduced ? 'auto' : 'smooth' });
+      }));
     });
   </script>
 </body>
