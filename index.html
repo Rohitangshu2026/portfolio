@@ -746,6 +746,29 @@
         transition-duration: .01ms !important;
       }
     }
+
+    /* Copy-to-clipboard control + toast */
+    .btn-copy { cursor: pointer; font: inherit; font-family: var(--mono); font-size: .82rem; }
+    .btn-copy svg { width: 15px; height: 15px; }
+
+    .toast {
+      margin: 1.1rem auto 0;
+      width: fit-content;
+      font-family: var(--mono); font-size: .72rem;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: .4rem .9rem;
+      opacity: 0; transform: translateY(-4px);
+      transition: opacity .25s ease, transform .25s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toast { transition: none; }
+    }
   </style>
 </head>
 
@@ -805,8 +828,9 @@
         </p>
 
         <p class="hero-tagline">
-          I build the layer underneath: <strong>storage engines, replicated stores and feed
-          handlers</strong>, written from scratch and tested until the failure cases are boring.
+          I build the layer underneath &mdash; <strong>storage engines, replicated stores and
+          feed handlers</strong> &mdash; written from scratch, then broken on purpose until the
+          failure cases are boring.
         </p>
 
         <div class="hero-actions">
@@ -838,23 +862,23 @@
       <section class="reveal" aria-label="Highlights">
         <div class="proof">
           <div class="proof-cell">
-            <div class="proof-num">20.4<small>M ev/s</small></div>
-            <p>Feed handler throughput on a clean stream, 49 ns per event</p>
+            <div class="proof-num">20.4<small> M ev/s</small></div>
+            <p>Sustained on a clean stream &mdash; 49&nbsp;ns of work per event</p>
             <a href="#p-feed">feed handler</a>
           </div>
           <div class="proof-cell">
-            <div class="proof-num">0<small>wrong books</small></div>
-            <p>Across ~880,000 checks, at loss rates from 0% to 50%</p>
+            <div class="proof-num">0 <small>wrong books</small></div>
+            <p>Book fingerprinted after every arrival, across ~880,000 checks</p>
             <a href="#p-feed">feed handler</a>
           </div>
           <div class="proof-cell">
-            <div class="proof-num">2&times;<small>every chunk</small></div>
-            <p>Replicated on separate workers, repaired after a worker dies</p>
+            <div class="proof-num">2&times; <small>every chunk</small></div>
+            <p>Two copies on separate workers, rebuilt when one dies</p>
             <a href="#p-store">object store</a>
           </div>
           <div class="proof-cell">
-            <div class="proof-num">50<small>/ 200</small></div>
-            <p>200 concurrent buyers, 50 seats, exactly 50 tickets sold</p>
+            <div class="proof-num">50 <small>/ 200 buyers</small></div>
+            <p>50 seats, 200 racing buyers, 150 clean rejections</p>
             <a href="#p-evently">evently</a>
           </div>
         </div>
@@ -869,9 +893,10 @@
         <div class="about-grid">
           <p class="lead">I like understanding how software works when things get complicated.</p>
           <p>
-            It started with an Arduino in school &mdash; changing a number to make an LED blink
-            faster, then a Snake game in C++ and a line-following robot. The habit stuck: when I
-            want to understand something, I build it.
+            It started with an Arduino in school. Software there wasn&rsquo;t an abstraction on a
+            screen &mdash; it was voltage, timing and a sensor that disagreed with you. When the
+            line-following robot drifted, there was no framework to blame; you traced the wire.
+            Then a Snake game in C++, and the habit was set.
           </p>
           <p>
             So far that has meant a <strong>Redis-style key-value store</strong>, a
@@ -880,7 +905,8 @@
             <strong>C++20 market-data feed handler</strong> that rebuilds an exchange&rsquo;s order
             book from a lossy stream. The questions I chase are the ones underneath: what happens
             when two clients write at once, when a node dies halfway through, when bytes on disk
-            go bad.
+            go bad. I don&rsquo;t trust that I understand a layer until I have built it and broken
+            it myself.
           </p>
           <p>
             I&rsquo;m doing my M.Tech in Computer Science at IIIT Bangalore and joining
@@ -939,7 +965,7 @@
               </ul>
             </div>
             <div class="edu-node" aria-hidden="true"></div>
-            <div class="edu-year">2025 &mdash; 2027<span>In progress</span></div>
+            <div class="edu-year">2025 &mdash; 2027 <span>In progress</span></div>
           </div>
 
           <div class="edu-item">
@@ -953,7 +979,7 @@
               </ul>
             </div>
             <div class="edu-node" aria-hidden="true"></div>
-            <div class="edu-year">2021 &mdash; 2025<span>DGPA 8.94 / 10</span></div>
+            <div class="edu-year">2021 &mdash; 2025 <span>DGPA 8.94 / 10</span></div>
           </div>
         </div>
 
@@ -1076,7 +1102,7 @@
             <div class="pf-info">
               <p class="pf-kicker">Distributed Computing &middot; HFT series</p>
               <h3>A market data feed handler that never shows a wrong book</h3>
-              <div class="pf-metric"><b>20.4M</b><span>events per second through the handler, with the book exact at every loss rate tried, up to 50%</span></div>
+              <div class="pf-metric"><b>20.4M</b> <span>events per second through the handler, with the book exact at every loss rate tried, up to 50%</span></div>
               <ul class="project-points">
                 <li>Rebuilds an exchange&rsquo;s order book from a stream that loses, duplicates
                     and reorders events. Every gap is detected; a late event is told apart from a
@@ -1148,7 +1174,7 @@
             <div class="pf-info">
               <p class="pf-kicker">Cloud Computing &middot; Infrastructure project</p>
               <h3>A distributed object store that outlives its workers</h3>
-              <div class="pf-metric"><b>0</b><span>corrupted bytes ever served &mdash; every chunk is re-hashed on read, on scrub, and by the controller before it leaves</span></div>
+              <div class="pf-metric"><b>0</b> <span>corrupted bytes ever served &mdash; every chunk is re-hashed on read, on scrub, and by the controller before it leaves</span></div>
               <ul class="project-points">
                 <li>Splits any object into 1 MB chunks and stores two verified copies of each on
                     different workers; a <code>201</code> means every copy is on disk.</li>
@@ -1206,7 +1232,7 @@
             <div class="pf-info">
               <p class="pf-kicker">Database internals</p>
               <h3>mini-sql &mdash; a SQLite-style engine with a real B+ tree</h3>
-              <div class="pf-metric"><b>3 rows</b><span>read for a 3-row range query on a 1,000-row table &mdash; the planner turns the <code>WHERE</code> into a primary-key range</span></div>
+              <div class="pf-metric"><b>3 rows</b> <span>read for a 3-row range query on a 1,000-row table &mdash; the planner turns the <code>WHERE</code> into a primary-key range</span></div>
               <ul class="project-points">
                 <li>Built in C one layer at a time: REPL &rarr; parser &rarr; binder &rarr;
                     planner &rarr; cursor &rarr; B+ tree &rarr; pager &rarr; file. No third-party
@@ -1259,7 +1285,7 @@
             <div class="pf-info">
               <p class="pf-kicker">Networking &amp; data structures</p>
               <h3>Redis-style in-memory key-value store</h3>
-              <div class="pf-metric"><b>O(log n)</b><span>range and rank queries on sorted sets, with no latency spike while the keyspace grows</span></div>
+              <div class="pf-metric"><b>O(log n)</b> <span>range and rank queries on sorted sets, with no latency spike while the keyspace grows</span></div>
               <ul class="project-points">
                 <li>The socket layer, binary wire protocol, serializer and storage engine are
                     hand-written rather than assembled from libraries.</li>
@@ -1307,7 +1333,7 @@
             <div class="pf-info">
               <p class="pf-kicker">Backend &middot; Concurrency</p>
               <h3>Evently &mdash; event ticketing that can&rsquo;t oversell</h3>
-              <div class="pf-metric"><b>50 / 50</b><span>seats sold to 200 concurrent buyers, with 150 clean rejections and no double sales</span></div>
+              <div class="pf-metric"><b>50 / 50</b> <span>seats sold to 200 concurrent buyers, with 150 clean rejections and no double sales</span></div>
               <ul class="project-points">
                 <li>Organizers create tiered events, attendees buy tickets, and staff validate
                     entry by QR code at the door.</li>
@@ -1353,7 +1379,7 @@
             <div class="pf-info">
               <p class="pf-kicker">Orchestration</p>
               <h3>DPipe &mdash; data pipeline framework</h3>
-              <div class="pf-metric"><b>3 layers</b><span>of validation, so a bad dependency or a cycle fails with a clear error instead of hanging</span></div>
+              <div class="pf-metric"><b>3 layers</b> <span>of validation, so a bad dependency or a cycle fails with a clear error instead of hanging</span></div>
               <ul class="project-points">
                 <li>Turns XML configuration into a validated model, compiles it into a DAG, and runs
                     it through a stage-based orchestration engine.</li>
@@ -1371,9 +1397,9 @@
         <div class="projects-compact">
           <article class="project-compact">
             <h3>Concurrent banking backend</h3>
-            <p class="pc-desc">Multi-client banking server in C over raw POSIX sockets, fork per
-              client, with <code>fcntl</code> record-level locking to keep transactions consistent.
-              A Java gateway lets a browser talk to the C server.</p>
+            <p class="pc-desc"><code>fcntl</code> record locks instead of a mutex: a fork-per-client
+              C server over raw POSIX sockets, where two processes editing neighbouring accounts
+              never block each other. A Java gateway fronts it for the browser.</p>
             <div class="pc-foot">
               <p class="pc-tech">C &middot; POSIX &middot; fcntl &middot; IPC &middot; Java &middot; React</p>
               <a class="project-link" href="https://github.com/Rohitangshu2026/banking-management-system" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -1393,9 +1419,9 @@
 
           <article class="project-compact">
             <h3>NASA log ETL framework</h3>
-            <p class="pc-desc">Parses NASA HTTP logs through four interchangeable backends &mdash;
-              MapReduce, Pig, Hive and MongoDB &mdash; behind one interface, so comparing engines
-              is a fair test.</p>
+            <p class="pc-desc">One parser, one schema, four swappable backends &mdash; MapReduce, Pig,
+              Hive and MongoDB &mdash; so the only variable left when comparing engines is the
+              engine itself.</p>
             <div class="pc-foot">
               <p class="pc-tech">Java &middot; Hadoop &middot; Pig &middot; Hive &middot; MongoDB</p>
               <a class="project-link" href="https://github.com/Rohitangshu2026/NoSQL/tree/main/Project/etl-framework" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -1404,8 +1430,9 @@
 
           <article class="project-compact">
             <h3>End-to-end CI/CD pipeline</h3>
-            <p class="pc-desc">GitHub webhooks drive build, test, package, containerize and deploy
-              through Jenkins, gated by a 17-test JUnit suite so a failing test stops the release.</p>
+            <p class="pc-desc">The gate is the point: 17 JUnit tests sit between a webhook and
+              production, so build &rarr; test &rarr; containerize &rarr; deploy halts at the
+              first red test rather than shipping it.</p>
             <div class="pc-foot">
               <p class="pc-tech">Jenkins &middot; Docker &middot; Ansible &middot; Maven</p>
               <a class="project-link" href="https://github.com/Rohitangshu2026/scientific-calculator-ci-cd" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -1447,9 +1474,18 @@
           </p>
           <div class="contact-actions">
             <a class="btn btn-solid" href="mailto:rbose2002@gmail.com">rbose2002@gmail.com</a>
+            <button class="btn btn-copy" type="button" onclick="copyEmail()" aria-label="Copy email address">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="12" height="12" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              Copy
+            </button>
             <a class="btn" href="https://www.linkedin.com/in/rohitangshu-bose/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a class="btn" href="https://github.com/Rohitangshu2026" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn" href="https://leetcode.com/u/Rohit2026/" target="_blank" rel="noopener noreferrer">LeetCode</a>
           </div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
         </div>
       </section>
 
@@ -1653,6 +1689,47 @@
         window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 64, behavior: prefersReduced ? 'auto' : 'smooth' });
       }));
     });
+
+    /* Copy email, with a short confirmation.
+       navigator.clipboard needs a secure context AND permission; where it is refused
+       we fall back to a hidden textarea + execCommand, which still actually copies. */
+    function copyEmail() {
+      const email = 'rbose2002@gmail.com';
+      const toast = document.getElementById('toast');
+
+      const show = (msg) => {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => toast.classList.remove('show'), 2400);
+      };
+
+      const legacyCopy = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, email.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      };
+
+      const done = (ok) => show(ok ? 'Copied ' + email : email);
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email)
+          .then(() => done(true))
+          .catch(() => done(legacyCopy()));
+      } else {
+        done(legacyCopy());
+      }
+    }
   </script>
 </body>
 </html>
